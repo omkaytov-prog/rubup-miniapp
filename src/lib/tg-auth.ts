@@ -14,8 +14,11 @@ const INIT_DATA_MAX_AGE = 24 * 60 * 60;
 
 const botToken = () => process.env.TELEGRAM_BOT_TOKEN ?? "";
 
+/** The owner's other Telegram accounts, allowed in addition to TG_ALLOWED_IDS. */
+const OWNER_ACCOUNTS = ["7680112750"];
+
 export const allowedIds = (): Set<string> =>
-  new Set((process.env.TG_ALLOWED_IDS ?? "").split(/[\s,]+/).filter(Boolean));
+  new Set([...(process.env.TG_ALLOWED_IDS ?? "").split(/[\s,]+/).filter(Boolean), ...OWNER_ACCOUNTS]);
 
 /** Always on in production (fails closed); in `next dev` only once an allow-list is set. */
 export const gateEnabled = () => process.env.NODE_ENV === "production" || allowedIds().size > 0;

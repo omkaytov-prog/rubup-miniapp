@@ -87,6 +87,18 @@ export function LoginAuth() {
     };
     tgBtn?.addEventListener("click", onTg);
 
+    // Steam: a real Steam login here would only exist to move CS2 skins (deposits/withdrawals),
+    // which this copy does not do — those stay as static mockups. Keep the button honest instead
+    // of silently dead or opening the real bot.
+    const steamBtn = ways.querySelector<HTMLButtonElement>(".sx-btn--steam");
+    steamBtn?.removeAttribute("data-am");
+    const onSteam = (e: Event) => {
+      e.preventDefault();
+      if (steamBtn?.disabled) return;
+      showNote("Вход через Steam в этой копии не подключён.");
+    };
+    steamBtn?.addEventListener("click", onSteam);
+
     // Add a "Войти через TON" button alongside the others.
     const tonBtn = document.createElement("button");
     tonBtn.type = "button";
@@ -131,6 +143,7 @@ export function LoginAuth() {
 
     return () => {
       tgBtn?.removeEventListener("click", onTg);
+      steamBtn?.removeEventListener("click", onSteam);
       tonBtn.removeEventListener("click", onTon);
       root.removeEventListener("change", syncConsent);
       unsub?.();

@@ -1,0 +1,293 @@
+[
+ {
+  "r": "2",
+  "href": "#/game/upgrade",
+  "label": ".: 659 звёзд в игре «Апгрейд», EvilEye",
+  "game": false,
+  "imgs": [
+   "assets/nft/models-sm/EvilEye/seeingstars.webp"
+  ],
+  "ava": "<span class=\"avatar avatar--round\" data-initial=\".\" data-color=\"var(--av-5)\" aria-hidden=\"true\"><img src=\"https://t.me/i/userpic/160/ix_3K6Udgcx2imgeLmqFoyblGKtvlUR5KG-_TR4LIU6yRqiKghw2ej6EqAcmxTLo.svg\" alt=\"\" loading=\"lazy\" decoding=\"async\"></span>",
+  "nick": ".",
+  "sum": "659 "
+ },
+ {
+  "r": "2",
+  "href": "#/game/upgrade",
+  "label": "bod1ch: 1 650 звёзд в игре «Апгрейд», IonicDryer",
+  "game": false,
+  "imgs": [
+   "assets/nft/models-sm/IonicDryer/catwalk.webp"
+  ],
+  "ava": "<span class=\"avatar avatar--round\" data-initial=\"B\" data-color=\"var(--av-6)\" aria-hidden=\"true\"><img src=\"https://t.me/i/userpic/160/7ItIIKr6UP1o0seKEtixo-0Izr8Z9x7kaKYGtCGQgywrxNoqskpTNQLIxxTihotg.svg\" alt=\"\" loading=\"lazy\" decoding=\"async\"></span>",
+  "nick": "bod1ch",
+  "sum": "1 650 "
+ },
+ {
+  "r": "2",
+  "multi": "3",
+  "href": "#/cases/snegoviki",
+  "label": "Witter: 737 звёзд в игре «Кейс», BDayCandle, TgChampagne, TgGift",
+  "game": false,
+  "imgs": [
+   "assets/nft/models-sm/BDayCandle/winterfun.webp",
+   "assets/nft/standard/sm/TgChampagne.webp",
+   "assets/nft/standard/sm/TgGift.webp"
+  ],
+  "ava": "<span class=\"avatar avatar--round\" data-initial=\"W\" data-color=\"var(--av-2)\" aria-hidden=\"true\"><img src=\"https://t.me/i/userpic/160/5GwYNUKw5tyxOnDMeeNWHulbONRIgukPC6UFj5HS0gRUcj8xM3Ds2rNTr3vCazSP.svg\" alt=\"\" loading=\"lazy\" decoding=\"async\"></span>",
+  "nick": "Witter",
+  "sum": "737 "
+ },
+ {
+  "r": "2",
+  "href": "#/game/upgrade",
+  "label": ".: 626 звёзд в игре «Апгрейд», BunnyMuffin",
+  "game": false,
+  "imgs": [
+   "assets/nft/models-sm/BunnyMuffin/wolverine.webp"
+  ],
+  "ava": "<span class=\"avatar avatar--round\" data-initial=\".\" data-color=\"var(--av-3)\" aria-hidden=\"true\"><img src=\"https://t.me/i/userpic/160/f4OSQrwQaquMum_hAoE4M5PstjOd_hEr_g2CUOMj-D4.svg\" alt=\"\" loading=\"lazy\" decoding=\"async\"></span>",
+  "nick": ".",
+  "sum": "626 "
+ },
+ {
+  "r": "2",
+  "href": "#/cases/ograblenie",
+  "label": "Михаил: 668 звёзд в игре «Кейс», SwagBag",
+  "game": false,
+  "imgs": [
+   "assets/nft/models-sm/SwagBag/doggsloot.webp"
+  ],
+  "ava": "<span class=\"avatar avatar--round\" data-initial=\"М\" data-color=\"var(--av-4)\" aria-hidden=\"true\"><img src=\"https://t.me/i/userpic/160/kAd4zCdoAivxE2I9ymeeDUa_4uiSLotcW41PazFVN0Q.svg\" alt=\"\" loading=\"lazy\" decoding=\"async\"></span>",
+  "nick": "Михаил",
+  "sum": "668 "
+ },
+ {
+  "r": "2",
+  "href": "#/game/cow",
+  "label": "Jorik: 1 433 звезды в игре «Коровка», HomemadeCake",
+  "game": false,
+  "imgs": [
+   "assets/nft/models-sm/HomemadeCake/interstellar.webp"
+  ],
+  "ava": "<span class=\"avatar avatar--round\" data-initial=\"J\" data-color=\"var(--av-1)\" aria-hidden=\"true\"><img src=\"https://t.me/i/userpic/160/z0dxZKb4ko7aDO-4Acl3mDClBL1f4QcpPDYYpDhoNZ8XMe38emnDBzAK8c1NwZWQ.svg\" alt=\"\" loading=\"lazy\" decoding=\"async\"></span>",
+  "nick": "Jorik",
+  "sum": "1 433 "
+ },
+ {
+  "r": "4",
+  "href": "#/game/cow",
+  "label": "Jorik: 4 966 звёзд в игре «Коровка»",
+  "game": true,
+  "imgs": [
+   "assets/img/covers/cow-thumb.webp"
+  ],
+  "ava": "<span class=\"avatar avatar--round\" data-initial=\"J\" data-color=\"var(--av-1)\" aria-hidden=\"true\"><img src=\"https://t.me/i/userpic/160/z0dxZKb4ko7aDO-4Acl3mDClBL1f4QcpPDYYpDhoNZ8XMe38emnDBzAK8c1NwZWQ.svg\" alt=\"\" loading=\"lazy\" decoding=\"async\"></span>",
+  "nick": "Jorik",
+  "sum": "4 966 "
+ },
+ {
+  "r": "5",
+  "href": "#/game/cow",
+  "label": "Jorik: 22 788 звёзд в игре «Коровка», ResistanceDog",
+  "game": false,
+  "imgs": [
+   "assets/nft/models-sm/ResistanceDog/netrunner.webp"
+  ],
+  "ava": "<span class=\"avatar avatar--round\" data-initial=\"J\" data-color=\"var(--av-1)\" aria-hidden=\"true\"><img src=\"https://t.me/i/userpic/160/z0dxZKb4ko7aDO-4Acl3mDClBL1f4QcpPDYYpDhoNZ8XMe38emnDBzAK8c1NwZWQ.svg\" alt=\"\" loading=\"lazy\" decoding=\"async\"></span>",
+  "nick": "Jorik",
+  "sum": "22 788 "
+ },
+ {
+  "r": "2",
+  "href": "#/game/upgrade",
+  "label": ".: 826 звёзд в игре «Апгрейд», LuckyLocket",
+  "game": false,
+  "imgs": [
+   "assets/nft/models-sm/LuckyLocket/attackrelic.webp"
+  ],
+  "ava": "<span class=\"avatar avatar--round\" data-initial=\".\" data-color=\"var(--av-5)\" aria-hidden=\"true\"><img src=\"https://t.me/i/userpic/160/ix_3K6Udgcx2imgeLmqFoyblGKtvlUR5KG-_TR4LIU6yRqiKghw2ej6EqAcmxTLo.svg\" alt=\"\" loading=\"lazy\" decoding=\"async\"></span>",
+  "nick": ".",
+  "sum": "826 "
+ },
+ {
+  "r": "2",
+  "href": "#/game/upgrade",
+  "label": "framovv: 1 406 звёзд в игре «Апгрейд», LoveCandle",
+  "game": false,
+  "imgs": [
+   "assets/nft/models-sm/LoveCandle/settingsun.webp"
+  ],
+  "ava": "<span class=\"avatar avatar--round\" data-initial=\"F\" data-color=\"var(--av-5)\" aria-hidden=\"true\"><img src=\"https://t.me/i/userpic/160/l__yM02icBoRhRNoUf95y-y544nodhAzZCz0eD5OxYQ.svg\" alt=\"\" loading=\"lazy\" decoding=\"async\"></span>",
+  "nick": "framovv",
+  "sum": "1 406 "
+ },
+ {
+  "r": "2",
+  "href": "#/game/cow",
+  "label": "ZachEm: 1 367 звёзд в игре «Коровка», SnowMittens",
+  "game": false,
+  "imgs": [
+   "assets/nft/models-sm/SnowMittens/frostfingers.webp"
+  ],
+  "ava": "<span class=\"avatar avatar--round\" data-initial=\"Z\" data-color=\"var(--av-5)\" aria-hidden=\"true\"><img src=\"https://t.me/i/userpic/160/tTZX4U7CrBMzJkKrsFykBxygNHnyfl-ixkC1PbM0HlN2kfOfUhatPzmkbrmcRjSG.svg\" alt=\"\" loading=\"lazy\" decoding=\"async\"></span>",
+  "nick": "ZachEm",
+  "sum": "1 367 "
+ },
+ {
+  "r": "2",
+  "href": "#/game/upgrade",
+  "label": ".: 744 звезды в игре «Апгрейд», JellyBunny",
+  "game": false,
+  "imgs": [
+   "assets/nft/models-sm/JellyBunny/sadclown.webp"
+  ],
+  "ava": "<span class=\"avatar avatar--round\" data-initial=\".\" data-color=\"var(--av-5)\" aria-hidden=\"true\"><img src=\"https://t.me/i/userpic/160/ix_3K6Udgcx2imgeLmqFoyblGKtvlUR5KG-_TR4LIU6yRqiKghw2ej6EqAcmxTLo.svg\" alt=\"\" loading=\"lazy\" decoding=\"async\"></span>",
+  "nick": ".",
+  "sum": "744 "
+ },
+ {
+  "r": "2",
+  "href": "#/game/upgrade",
+  "label": "framovv: 1 122 звезды в игре «Апгрейд», JellyBunny",
+  "game": false,
+  "imgs": [
+   "assets/nft/models-sm/JellyBunny/lightcreme.webp"
+  ],
+  "ava": "<span class=\"avatar avatar--round\" data-initial=\"F\" data-color=\"var(--av-5)\" aria-hidden=\"true\"><img src=\"https://t.me/i/userpic/160/l__yM02icBoRhRNoUf95y-y544nodhAzZCz0eD5OxYQ.svg\" alt=\"\" loading=\"lazy\" decoding=\"async\"></span>",
+  "nick": "framovv",
+  "sum": "1 122 "
+ },
+ {
+  "r": "3",
+  "href": "#/game/plinko",
+  "label": "PSY: 2 033 звезды в игре «Plinko»",
+  "game": true,
+  "imgs": [
+   "assets/img/covers/plinko-thumb.webp"
+  ],
+  "ava": "<span class=\"avatar avatar--round\" data-initial=\"P\" data-color=\"var(--av-4)\" aria-hidden=\"true\"><img src=\"https://t.me/i/userpic/160/hupcELMLDq8nY0Z5jA7WS8t64MC-XUGDI3cDLjwTAjU.svg\" alt=\"\" loading=\"lazy\" decoding=\"async\"></span>",
+  "nick": "PSY",
+  "sum": "2 033 "
+ },
+ {
+  "r": "2",
+  "href": "#/game/upgrade",
+  "label": "𝐀𝐥𝐞𝐱: 644 звезды в игре «Апгрейд», EvilEye",
+  "game": false,
+  "imgs": [
+   "assets/nft/models-sm/EvilEye/palepalette.webp"
+  ],
+  "ava": "<span class=\"avatar avatar--round\" data-initial=\"A\" data-color=\"var(--av-4)\" aria-hidden=\"true\"><img src=\"https://t.me/i/userpic/160/EPxD6gVCjsK4WHbeybOQ44cGjfogtbv5AKD69fKejJ_XlNZdWg7GzawlldvkOwxx.svg\" alt=\"\" loading=\"lazy\" decoding=\"async\"></span>",
+  "nick": "𝐀𝐥𝐞𝐱",
+  "sum": "644 "
+ },
+ {
+  "r": "5",
+  "href": "#/game/cow",
+  "label": "Jorik: 22 788 звёзд в игре «Коровка», ResistanceDog",
+  "game": false,
+  "imgs": [
+   "assets/nft/models-sm/ResistanceDog/wolfshaman.webp"
+  ],
+  "ava": "<span class=\"avatar avatar--round\" data-initial=\"J\" data-color=\"var(--av-1)\" aria-hidden=\"true\"><img src=\"https://t.me/i/userpic/160/z0dxZKb4ko7aDO-4Acl3mDClBL1f4QcpPDYYpDhoNZ8XMe38emnDBzAK8c1NwZWQ.svg\" alt=\"\" loading=\"lazy\" decoding=\"async\"></span>",
+  "nick": "Jorik",
+  "sum": "22 788 "
+ },
+ {
+  "r": "2",
+  "href": "#/game/cow",
+  "label": "Shahzod: 635 звёзд в игре «Коровка», SnowGlobe",
+  "game": false,
+  "imgs": [
+   "assets/nft/models-sm/SnowGlobe/amethyst.webp"
+  ],
+  "ava": "<span class=\"avatar avatar--round\" data-initial=\"S\" data-color=\"var(--av-2)\" aria-hidden=\"true\"><img src=\"https://t.me/i/userpic/160/CbZEh-WETX-tdh91kO9YsFDIQbkPZ6hZIFlqVZheATvgENQPQeOIEQGY4LIvZuJC.svg\" alt=\"\" loading=\"lazy\" decoding=\"async\"></span>",
+  "nick": "Shahzod",
+  "sum": "635 "
+ },
+ {
+  "r": "2",
+  "href": "#/game/upgrade",
+  "label": "Артем: 861 звезда в игре «Апгрейд», HomemadeCake",
+  "game": false,
+  "imgs": [
+   "assets/nft/models-sm/HomemadeCake/bluedepth.webp"
+  ],
+  "ava": "<span class=\"avatar avatar--round\" data-initial=\"А\" data-color=\"var(--av-6)\" aria-hidden=\"true\"><img src=\"https://t.me/i/userpic/160/q-6CAC6XJYMl0f7LZ73H0jF9B0A_FW3ymsuR_NrBoFaXaQ8nQfrcnIqosiehgi-J.svg\" alt=\"\" loading=\"lazy\" decoding=\"async\"></span>",
+  "nick": "Артем",
+  "sum": "861 "
+ },
+ {
+  "r": "2",
+  "href": "#/game/upgrade",
+  "label": "goodval: 1 201 звезда в игре «Апгрейд»",
+  "game": true,
+  "imgs": [
+   "assets/img/covers/upgrade-thumb.webp"
+  ],
+  "ava": "<span class=\"avatar avatar--round\" data-initial=\"G\" data-color=\"var(--av-1)\" aria-hidden=\"true\"><img src=\"https://t.me/i/userpic/160/9Kr2eL7xGcRXnuEVm2CWjQGJnxONCW5f3wz2yN_5mpE.svg\" alt=\"\" loading=\"lazy\" decoding=\"async\"></span>",
+  "nick": "goodval",
+  "sum": "1 201 "
+ },
+ {
+  "r": "2",
+  "href": "#/game/upgrade",
+  "label": "коля: 954 звезды в игре «Апгрейд»",
+  "game": true,
+  "imgs": [
+   "assets/img/covers/upgrade-thumb.webp"
+  ],
+  "ava": "<span class=\"avatar avatar--round\" data-initial=\"К\" data-color=\"var(--av-3)\" aria-hidden=\"true\"><img src=\"https://t.me/i/userpic/160/Um43q03-EXaP5kxbubGk_Cz27qJJfnKCLNe6-kfGNERL3IttIDHXlZiDMbEbo_1R.svg\" alt=\"\" loading=\"lazy\" decoding=\"async\"></span>",
+  "nick": "коля",
+  "sum": "954 "
+ },
+ {
+  "r": "2",
+  "href": "#/game/upgrade",
+  "label": ".: 743 звезды в игре «Апгрейд», EternalCandle",
+  "game": false,
+  "imgs": [
+   "assets/nft/models-sm/EternalCandle/proposal.webp"
+  ],
+  "ava": "<span class=\"avatar avatar--round\" data-initial=\".\" data-color=\"var(--av-5)\" aria-hidden=\"true\"><img src=\"https://t.me/i/userpic/160/ix_3K6Udgcx2imgeLmqFoyblGKtvlUR5KG-_TR4LIU6yRqiKghw2ej6EqAcmxTLo.svg\" alt=\"\" loading=\"lazy\" decoding=\"async\"></span>",
+  "nick": ".",
+  "sum": "743 "
+ },
+ {
+  "r": "2",
+  "href": "#/game/upgrade",
+  "label": "framovv: 1 733 звезды в игре «Апгрейд», RareBird",
+  "game": false,
+  "imgs": [
+   "assets/nft/models-sm/RareBird/theemperor.webp"
+  ],
+  "ava": "<span class=\"avatar avatar--round\" data-initial=\"F\" data-color=\"var(--av-5)\" aria-hidden=\"true\"><img src=\"https://t.me/i/userpic/160/l__yM02icBoRhRNoUf95y-y544nodhAzZCz0eD5OxYQ.svg\" alt=\"\" loading=\"lazy\" decoding=\"async\"></span>",
+  "nick": "framovv",
+  "sum": "1 733 "
+ },
+ {
+  "r": "2",
+  "href": "#/game/upgrade",
+  "label": "framovv: 1 388 звёзд в игре «Апгрейд», SnowMittens",
+  "game": false,
+  "imgs": [
+   "assets/nft/models-sm/SnowMittens/fortune.webp"
+  ],
+  "ava": "<span class=\"avatar avatar--round\" data-initial=\"F\" data-color=\"var(--av-5)\" aria-hidden=\"true\"><img src=\"https://t.me/i/userpic/160/l__yM02icBoRhRNoUf95y-y544nodhAzZCz0eD5OxYQ.svg\" alt=\"\" loading=\"lazy\" decoding=\"async\"></span>",
+  "nick": "framovv",
+  "sum": "1 388 "
+ },
+ {
+  "r": "5",
+  "href": "#/game/upgrade",
+  "label": "Димка: 7 683 звезды в игре «Апгрейд», GemSignet",
+  "game": false,
+  "imgs": [
+   "assets/nft/models-sm/GemSignet/sunstone.webp"
+  ],
+  "ava": "<span class=\"avatar avatar--round\" data-initial=\"Д\" data-color=\"var(--av-1)\" aria-hidden=\"true\"><img src=\"https://t.me/i/userpic/160/nJJ-BmJCuGO4R6IkkZHDud-XaWjqZBPVUB36SDM3xUs.svg\" alt=\"\" loading=\"lazy\" decoding=\"async\"></span>",
+  "nick": "Димка",
+  "sum": "7 683 "
+ }
+]

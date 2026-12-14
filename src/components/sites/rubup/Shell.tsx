@@ -1,0 +1,34 @@
+import type { ReactNode } from "react";
+import { CookieBar, Snow, Tabbar } from "./Chrome";
+import { DepositSheet } from "./DepositSheet";
+import { Footer } from "./Footer";
+import { Topbar } from "./Topbar";
+
+/**
+ * RubUP app frame shared by every SPA route.
+ * Pass `children` for hand-built pages, or `html` for pages rendered from a source snapshot.
+ */
+export function Shell({ children, page, html }: { children?: ReactNode; page: string; html?: string }) {
+  return (
+    <>
+      <a className="skip-link" href="#main">Перейти к содержимому</a>
+      <div className="app">
+        <Topbar />
+        <div className="shell">
+          <main className="shell__main" id="main">
+            {html !== undefined ? (
+              <div className="page" id="page" data-page={page} dangerouslySetInnerHTML={{ __html: html }} />
+            ) : (
+              <div className="page" id="page" data-page={page}>{children}</div>
+            )}
+            <Footer />
+          </main>
+        </div>
+        <Tabbar />
+      </div>
+      <Snow />
+      <CookieBar />
+      <DepositSheet />
+    </>
+  );
+}

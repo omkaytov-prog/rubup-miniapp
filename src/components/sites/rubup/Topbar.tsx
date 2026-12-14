@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useCallback } from "react";
 import { asset, LOGO } from "./asset";
 import { onAuthChange, readAuth } from "./auth";
+import { openDeposit } from "./DepositSheet";
 import { gameById, menuOrder, playing, thumb } from "./data/games";
 import { ChevronDown, ChevronLeft, ChevronRight } from "./icons";
 import { useOnline } from "./useOnline";
@@ -154,6 +155,12 @@ export function Topbar() {
       </nav>
 
       <div className="topbar__actions">
+        {user && (
+          <button type="button" className="topbar__bal" onClick={openDeposit} aria-label="Баланс 0 ₽, пополнить">
+            <span className="topbar__balv num">0&nbsp;₽</span>
+            <span className="topbar__balp" aria-hidden>+</span>
+          </button>
+        )}
         {user ? (
           <Link className="topbar__user" href="/profile" aria-label="Профиль">
             {user.photo ? (

@@ -126,3 +126,36 @@ html.rb-site body .am.am--s4 .sx-btn[data-consent-locked]:not(:disabled) {
   .me-card { flex-wrap: wrap; }
   .me-out { width: 100%; }
 }
+
+/* Balance in the top bar for a signed-in user: 0 ₽ (no real balance in this copy); "+" opens the top-up sheet. */
+.topbar__actions { display: flex; align-items: center; gap: 8px; }
+.topbar__bal {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 4px 4px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.topbar__bal:hover { background: rgba(255, 255, 255, 0.12); }
+.topbar__balv { font-weight: 700; font-size: 14px; white-space: nowrap; }
+.topbar__balp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #5b74fe, #7b5cf0);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1;
+}
+@media (max-width: 520px) {
+  .topbar__uname { display: none; }
+  .topbar__user { padding: 5px; }
+}

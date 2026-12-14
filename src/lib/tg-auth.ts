@@ -20,6 +20,15 @@ export const allowedIds = (): Set<string> =>
 /** Always on in production (fails closed); in `next dev` only once an allow-list is set. */
 export const gateEnabled = () => process.env.NODE_ENV === "production" || allowedIds().size > 0;
 
+/** A Telegram user as carried in a signature-verified initData payload. */
+export type VerifiedUser = {
+  id: number;
+  first_name?: string;
+  last_name?: string;
+  username?: string;
+  photo_url?: string;
+};
+
 const nowSeconds = () => Math.floor(Date.now() / 1000);
 
 const safeEqual = (a: string, b: string) => {
@@ -28,8 +37,8 @@ const safeEqual = (a: string, b: string) => {
   return x.length === y.length && timingSafeEqual(x, y);
 };
 
-/** Checks Telegram's signature on initData and returns the user id, or null. */
-export function verifyInitData(initData: string): string | null {
+/** Checks Telegram's signature on initData and returns the verified user, or null. */
+export function verifyInitData(initData: string): VerifiedUser | null {
   const token = botToken();
   if (!token || !initData) return null;
   const params = new URLSearchParams(initData);
@@ -49,8 +58,8 @@ export function verifyInitData(initData: string): string | null {
   if (!authDate || nowSeconds() - authDate > INIT_DATA_MAX_AGE) return null;
 
   try {
-    const user = JSON.parse(params.get("user") ?? "") as { id?: unknown };
-    return typeof user.id === "number" ? String(user.id) : null;
+    const user = JSON.parse(params.get("user") ?? "") as VerifiedUser;
+    return typeof user.id === "number" ? user : null;
   } catch {
     return null;
   }

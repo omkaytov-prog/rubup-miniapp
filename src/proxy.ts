@@ -12,6 +12,6 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Everything except build files, static site assets and the gate itself.
-  matcher: ["/((?!_next/|sites/|tg-gate|api/tg-auth|favicon).*)"],
+  // Everything except build files, static site assets, the TON Connect manifest and the gate itself.
+  matcher: ["/((?!_next/|sites/|tg-gate|api/tg-auth|tonconnect-manifest|favicon).*)"],
 };

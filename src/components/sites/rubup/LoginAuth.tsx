@@ -2,7 +2,14 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
-import { setTgUser, setTon, telegramUser } from "./auth";
+import { setTgUser, setTon } from "./auth";
+
+/** Raw, Telegram-signed launch data for the current Mini App session (empty outside Telegram). */
+const initData = (): string => {
+  if (typeof window === "undefined") return "";
+  const wa = window.Telegram?.WebApp as { initData?: string } | undefined;
+  return typeof wa?.initData === "string" ? wa.initData : "";
+};
 
 /** Public URL of the TON Connect manifest (served from /public). */
 const MANIFEST = "https://rubup-miniapp.vercel.app/tonconnect-manifest.json";
@@ -40,19 +47,43 @@ export function LoginAuth() {
       note.textContent = text;
     };
 
-    // Telegram: sign in as the current Telegram user instead of opening the real bot.
+    // Telegram: real sign-in. Send Telegram's signed launch data to the server, which checks the
+    // signature and the access list and returns the verified user — the identity is never trusted
+    // from the client. (The access gate has already verified this session; this confirms and shows it.)
     const tgBtn = ways.querySelector<HTMLButtonElement>(".sx-btn--tg");
     tgBtn?.removeAttribute("data-am"); // keep Enhance's generic login handler off this button
-    const onTg = (e: Event) => {
+    let busy = false;
+    const onTg = async (e: Event) => {
       e.preventDefault();
-      if (tgBtn?.disabled) return;
-      const user = telegramUser();
-      if (!user) {
+      if (tgBtn?.disabled || busy) return;
+      const data = initData();
+      if (!data) {
         showNote("Откройте приложение через Telegram, чтобы войти.");
         return;
       }
-      setTgUser(user);
-      router.push("/");
+      busy = true;
+      try {
+        const res = await fetch("/api/tg-auth", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ initData: data }),
+        });
+        const result = (await res.json().catch(() => null)) as
+          | { ok?: boolean; id?: string | number; user?: { id: number } }
+          | null;
+        if (res.ok && result?.user) {
+          setTgUser(result.user);
+          router.push("/");
+        } else if (res.status === 403 && result?.id != null) {
+          showNote(`Этот Telegram ID (${result.id}) не в списке доступа.`);
+        } else {
+          showNote("Не удалось войти. Откройте приложение через Telegram.");
+        }
+      } catch {
+        showNote("Не удалось войти. Попробуйте ещё раз.");
+      } finally {
+        busy = false;
+      }
     };
     tgBtn?.addEventListener("click", onTg);
 

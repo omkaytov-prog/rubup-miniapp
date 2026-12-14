@@ -72,7 +72,7 @@ export function TelegramWebApp() {
 
     // Sign the person in on every page, not only on /login: whoever opens the app in Telegram is
     // signed in as themselves after the server verifies their signed launch data. A stored user
-    // from a different Telegram account is replaced (or dropped if that account has no access).
+    // from a different Telegram account is replaced after successful verification.
     const stored = readAuth().tg;
     const current = app.initDataUnsafe?.user?.id;
     if (!stored || (current !== undefined && stored.id !== current)) {

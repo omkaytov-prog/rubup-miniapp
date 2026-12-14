@@ -41,7 +41,7 @@ export function LoginAuth() {
     };
 
     // Telegram: real sign-in. Send Telegram's signed launch data to the server, which checks the
-    // signature and the access list and returns the verified user — the identity is never trusted
+    // signature and returns the verified user — the identity is never trusted
     // from the client. (The access gate has already verified this session; this confirms and shows it.)
     const tgBtn = ways.querySelector<HTMLButtonElement>(".sx-btn--tg");
     tgBtn?.removeAttribute("data-am"); // keep Enhance's generic login handler off this button
@@ -54,7 +54,7 @@ export function LoginAuth() {
         const result = await signInWithTelegram();
         if (result.kind === "ok") router.push("/profile");
         else if (result.kind === "no-telegram") showNote("Откройте приложение через Telegram, чтобы войти.");
-        else if (result.kind === "denied") showNote(`Этот Telegram ID (${result.id ?? "?"}) не в списке доступа.`);
+        
         else showNote("Не удалось войти. Попробуйте ещё раз.");
       } finally {
         busy = false;

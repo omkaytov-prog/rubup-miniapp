@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { signInWithTelegram } from "@/components/sites/rubup/auth";
 
 type GateState =
   | { kind: "checking" }
@@ -8,21 +9,11 @@ type GateState =
   | { kind: "denied"; id?: string }
   | { kind: "error" };
 
+/** Real sign-in through the shared helper; it also stores the verified user for the site. */
 async function signIn(): Promise<GateState | "ok"> {
-  const initData = window.Telegram?.WebApp?.initData;
-  if (!initData) return { kind: "no-telegram" };
-  try {
-    const res = await fetch("/api/tg-auth", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ initData }),
-    });
-    if (res.ok) return "ok";
-    const body = (await res.json().catch(() => ({}))) as { id?: string };
-    return { kind: "denied", id: body.id };
-  } catch {
-    return { kind: "error" };
-  }
+  const result = await signInWithTelegram();
+  if (result.kind === "ok") return "ok";
+  return result;
 }
 
 export function TgGate() {

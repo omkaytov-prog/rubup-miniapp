@@ -1,8 +1,10 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { TG_BOT } from "./asset";
+import { clearAuth, onAuthChange, readAuth } from "./auth";
+import { applySignedIn } from "./SignedIn";
 import { openDeposit } from "./DepositSheet";
 
 /**
@@ -13,6 +15,7 @@ import { openDeposit } from "./DepositSheet";
  */
 export function Enhance({ alt, mobile }: { alt?: Record<string, string>; mobile?: string | null }) {
   const router = useRouter();
+  const path = usePathname() || "/";
 
   useEffect(() => {
     const root = document.getElementById("page");
@@ -69,18 +72,23 @@ export function Enhance({ alt, mobile }: { alt?: Record<string, string>; mobile?
 
     const mq = window.matchMedia("(max-width: 1023.98px)");
     const desktop = root.innerHTML;
+    // Base markup for this viewport, then the signed-in version of it when someone is signed in.
+    let signedIn = false;
     const applyLayout = () => {
-      if (!mobile) return;
-      const next = mq.matches ? mobile : desktop;
-      if (root.innerHTML !== next) root.innerHTML = next;
+      const auth = readAuth();
+      const base = mobile && mq.matches ? mobile : desktop;
+      if (mobile || signedIn || auth.tg) {
+        root.innerHTML = base;
+        applySignedIn(root, path, auth);
+      }
+      signedIn = Boolean(auth.tg);
       collapseGrids();
       syncConsents();
     };
 
     applyLayout();
-    collapseGrids();
-    syncConsents();
     mq.addEventListener("change", applyLayout);
+    const offAuth = onAuthChange(applyLayout);
 
     const onClick = (e: MouseEvent) => {
       const t = e.target as HTMLElement;
@@ -140,6 +148,18 @@ export function Enhance({ alt, mobile }: { alt?: Record<string, string>; mobile?
         return;
       }
 
+      if (t.closest("[data-me-logout]")) {
+        clearAuth();
+        return;
+      }
+
+      const promo = t.closest<HTMLElement>("[data-me-promo]");
+      if (promo) {
+        const input = promo.parentElement?.querySelector<HTMLInputElement>("input");
+        note(promo.parentElement || promo, input?.value.trim() ? "Промокод не найден." : "Введите промокод.");
+        return;
+      }
+
       const login = t.closest<HTMLElement>("[data-am]");
       if (login) {
         e.preventDefault();
@@ -177,11 +197,12 @@ export function Enhance({ alt, mobile }: { alt?: Record<string, string>; mobile?
     root.addEventListener("change", onChange);
     return () => {
       mq.removeEventListener("change", applyLayout);
-      if (mobile && root.isConnected) root.innerHTML = desktop;
+      offAuth();
+      if ((mobile || signedIn) && root.isConnected) root.innerHTML = desktop;
       root.removeEventListener("click", onClick);
       root.removeEventListener("change", onChange);
     };
-  }, [router, alt, mobile]);
+  }, [router, path, alt, mobile]);
 
   return null;
 }

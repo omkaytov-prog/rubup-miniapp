@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { clearAuth, readAuth, signInWithTelegram } from "./auth";
 
 /** A Telegram account, as telegram-web-app.js exposes it in initDataUnsafe. */
 export type TelegramUser = {
@@ -68,6 +69,17 @@ export function TelegramWebApp() {
       app.setBackgroundColor(APP_BG);
     }
     if (app.isVersionAtLeast("7.7")) app.disableVerticalSwipes?.();
+
+    // Sign the person in on every page, not only on /login: whoever opens the app in Telegram is
+    // signed in as themselves after the server verifies their signed launch data. A stored user
+    // from a different Telegram account is replaced (or dropped if that account has no access).
+    const stored = readAuth().tg;
+    const current = app.initDataUnsafe?.user?.id;
+    if (!stored || (current !== undefined && stored.id !== current)) {
+      void signInWithTelegram().then((r) => {
+        if (r.kind !== "ok" && stored) clearAuth();
+      });
+    }
   }, []);
 
   useEffect(() => {

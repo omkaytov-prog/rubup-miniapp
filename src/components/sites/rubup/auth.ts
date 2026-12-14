@@ -56,6 +56,39 @@ export function onAuthChange(cb: () => void): () => void {
   };
 }
 
+export type SignInResult =
+  | { kind: "ok"; user: TgUser }
+  | { kind: "no-telegram" }
+  | { kind: "denied"; id?: string }
+  | { kind: "error" };
+
+/**
+ * Real Telegram sign-in: sends Telegram's signed launch data (initData) to the server, which
+ * checks the signature with the bot token and the access list, sets the session cookie and
+ * returns the verified user. The identity is never taken from the client. On success the
+ * verified user is stored so the whole site shows it.
+ */
+export async function signInWithTelegram(): Promise<SignInResult> {
+  const initData = window.Telegram?.WebApp?.initData;
+  if (!initData) return { kind: "no-telegram" };
+  try {
+    const res = await fetch("/api/tg-auth", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ initData }),
+    });
+    const body = (await res.json().catch(() => null)) as { user?: TgUser; id?: string | number } | null;
+    if (res.ok && body?.user && typeof body.user.id === "number") {
+      setTgUser(body.user);
+      return { kind: "ok", user: body.user };
+    }
+    if (res.status === 403) return { kind: "denied", id: body?.id != null ? String(body.id) : undefined };
+    return { kind: "error" };
+  } catch {
+    return { kind: "error" };
+  }
+}
+
 /** The Telegram user of the current Mini App session, if the page is open inside Telegram. */
 export function telegramUser(): TgUser | null {
   if (typeof window === "undefined") return null;

@@ -2,14 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
-import { setTgUser, setTon } from "./auth";
-
-/** Raw, Telegram-signed launch data for the current Mini App session (empty outside Telegram). */
-const initData = (): string => {
-  if (typeof window === "undefined") return "";
-  const wa = window.Telegram?.WebApp as { initData?: string } | undefined;
-  return typeof wa?.initData === "string" ? wa.initData : "";
-};
+import { setTon, signInWithTelegram } from "./auth";
 
 /** Public URL of the TON Connect manifest (served from /public). */
 const MANIFEST = "https://rubup-miniapp.vercel.app/tonconnect-manifest.json";
@@ -56,31 +49,13 @@ export function LoginAuth() {
     const onTg = async (e: Event) => {
       e.preventDefault();
       if (tgBtn?.disabled || busy) return;
-      const data = initData();
-      if (!data) {
-        showNote("Откройте приложение через Telegram, чтобы войти.");
-        return;
-      }
       busy = true;
       try {
-        const res = await fetch("/api/tg-auth", {
-          method: "POST",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify({ initData: data }),
-        });
-        const result = (await res.json().catch(() => null)) as
-          | { ok?: boolean; id?: string | number; user?: { id: number } }
-          | null;
-        if (res.ok && result?.user) {
-          setTgUser(result.user);
-          router.push("/");
-        } else if (res.status === 403 && result?.id != null) {
-          showNote(`Этот Telegram ID (${result.id}) не в списке доступа.`);
-        } else {
-          showNote("Не удалось войти. Откройте приложение через Telegram.");
-        }
-      } catch {
-        showNote("Не удалось войти. Попробуйте ещё раз.");
+        const result = await signInWithTelegram();
+        if (result.kind === "ok") router.push("/profile");
+        else if (result.kind === "no-telegram") showNote("Откройте приложение через Telegram, чтобы войти.");
+        else if (result.kind === "denied") showNote(`Этот Telegram ID (${result.id ?? "?"}) не в списке доступа.`);
+        else showNote("Не удалось войти. Попробуйте ещё раз.");
       } finally {
         busy = false;
       }

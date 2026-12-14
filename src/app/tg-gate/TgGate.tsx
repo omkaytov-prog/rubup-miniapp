@@ -34,7 +34,7 @@ export function TgGate() {
 
   return (
     <main className="flex min-h-dvh flex-col items-center justify-center gap-3 p-6 text-center text-white">
-      {state.kind === "checking" && <p className="opacity-70">Проверяем доступ…</p>}
+      {/* While checking, show nothing: the app background only, then the site opens. */}
       {state.kind === "no-telegram" && (
         <>
           <h1 className="text-xl font-semibold">Только через Telegram</h1>

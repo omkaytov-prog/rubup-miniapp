@@ -1,0 +1,32 @@
+/* Added login option (TON) and the signed-in state in the top bar. */
+.sx-btn--ton .sx-btn__ico { color: #0098ea; }
+.sx-btn--ton.is-on { outline: 1px solid rgba(0, 152, 234, 0.6); outline-offset: -1px; }
+
+.topbar__user {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px 5px 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+  text-decoration: none;
+}
+.topbar__user:hover { background: rgba(255, 255, 255, 0.12); }
+.topbar__user img,
+.topbar__uava {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  background: linear-gradient(135deg, #5b74fe, #7b5cf0);
+}
+.topbar__uname {
+  font-weight: 600;
+  font-size: 14px;
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

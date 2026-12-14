@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Enhance } from "@/components/sites/rubup/Enhance";
+import { LoginAuth } from "@/components/sites/rubup/LoginAuth";
 import { Shell } from "@/components/sites/rubup/Shell";
 import html from "@/components/sites/rubup/snapshots/login";
 
@@ -10,6 +11,7 @@ export default function LoginPage() {
     <>
       <Shell page="login" html={html} />
       <Enhance />
+      <LoginAuth />
     </>
   );
 }

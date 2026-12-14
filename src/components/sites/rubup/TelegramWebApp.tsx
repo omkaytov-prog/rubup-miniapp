@@ -3,6 +3,15 @@
 import { useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 
+/** A Telegram account, as telegram-web-app.js exposes it in initDataUnsafe. */
+export type TelegramUser = {
+  id: number;
+  first_name?: string;
+  last_name?: string;
+  username?: string;
+  photo_url?: string;
+};
+
 /** The part of the Telegram Mini App SDK (telegram-web-app.js) this app uses. */
 type TelegramBackButton = {
   show: () => void;
@@ -13,6 +22,7 @@ type TelegramBackButton = {
 
 type TelegramWebAppSdk = {
   initData: string;
+  initDataUnsafe?: { user?: TelegramUser; [key: string]: unknown };
   version: string;
   ready: () => void;
   expand: () => void;

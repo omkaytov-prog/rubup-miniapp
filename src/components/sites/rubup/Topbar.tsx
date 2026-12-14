@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useCallback } from "react";
 import { asset, LOGO } from "./asset";
+import { onAuthChange, readAuth } from "./auth";
 import { gameById, menuOrder, playing, thumb } from "./data/games";
 import { ChevronDown, ChevronLeft, ChevronRight } from "./icons";
 import { useOnline } from "./useOnline";
@@ -28,9 +29,24 @@ export function NavIcon({ src, size = 24 }: { src: string; size?: number }) {
   );
 }
 
+/** The signed-in Telegram user shown in the top bar, or null; resolves after mount. */
+function useAuthUser(): { name: string; photo?: string } | null {
+  const [user, setUser] = useState<{ name: string; photo?: string } | null>(null);
+  useEffect(() => {
+    const sync = () => {
+      const { tg } = readAuth();
+      setUser(tg ? { name: tg.first_name || tg.username || "Профиль", photo: tg.photo_url } : null);
+    };
+    sync();
+    return onAuthChange(sync);
+  }, []);
+  return user;
+}
+
 export function Topbar() {
   const path = usePathname() || "/";
   const online = useOnline();
+  const user = useAuthUser();
   const [openAt, setOpenAt] = useState<string | null>(null);
   const open = openAt === path;
   const setOpen = useCallback((v: boolean | ((o: boolean) => boolean)) => setOpenAt((cur) => ((typeof v === "function" ? v(cur === path) : v) ? path : null)), [path]);
@@ -138,7 +154,19 @@ export function Topbar() {
       </nav>
 
       <div className="topbar__actions">
-        <Link className="btn btn--primary topbar__login" href="/login">Войти</Link>
+        {user ? (
+          <Link className="topbar__user" href="/profile" aria-label="Профиль">
+            {user.photo ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={user.photo} alt="" width={28} height={28} />
+            ) : (
+              <span className="topbar__uava" aria-hidden />
+            )}
+            <span className="topbar__uname">{user.name}</span>
+          </Link>
+        ) : (
+          <Link className="btn btn--primary topbar__login" href="/login">Войти</Link>
+        )}
       </div>
     </header>
   );

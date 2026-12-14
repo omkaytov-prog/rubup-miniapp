@@ -1,3 +1,13 @@
+/* The source dims and disables the sign-in buttons via [data-consent-locked]
+   (pointer-events: none). Consent only clears `disabled`, not that attribute, so the
+   buttons stayed untappable. Re-enable them once they are no longer disabled. */
+html.rb-site body .am.am--s4 .sx-btn[data-consent-locked]:not(:disabled) {
+  pointer-events: auto;
+  opacity: 1;
+  filter: none;
+  cursor: pointer;
+}
+
 /* Added login option (TON) and the signed-in state in the top bar. */
 .sx-btn--ton .sx-btn__ico { color: #0098ea; }
 .sx-btn--ton.is-on { outline: 1px solid rgba(0, 152, 234, 0.6); outline-offset: -1px; }

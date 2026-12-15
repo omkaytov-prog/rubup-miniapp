@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "rubup",
+      "runtimeExecutable": "C:\\Users\\tikto\\Documents\\ai-website-cloner\\.node\\node.exe",
+      "runtimeArgs": ["node_modules/next/dist/bin/next", "dev", "--port", "3100"],
+      "port": 3100
+    }
+  ]
+}

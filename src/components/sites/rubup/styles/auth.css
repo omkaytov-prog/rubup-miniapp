@@ -1,0 +1,161 @@
+/* The source dims and disables the sign-in buttons via [data-consent-locked]
+   (pointer-events: none). Consent only clears `disabled`, not that attribute, so the
+   buttons stayed untappable. Re-enable them once they are no longer disabled. */
+html.rb-site body .am.am--s4 .sx-btn[data-consent-locked]:not(:disabled) {
+  pointer-events: auto;
+  opacity: 1;
+  filter: none;
+  cursor: pointer;
+}
+
+/* Added login option (TON) and the signed-in state in the top bar. */
+.sx-btn--ton .sx-btn__ico { color: #0098ea; }
+.sx-btn--ton.is-on { outline: 1px solid rgba(0, 152, 234, 0.6); outline-offset: -1px; }
+
+.topbar__user {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px 5px 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+  text-decoration: none;
+}
+.topbar__user:hover { background: rgba(255, 255, 255, 0.12); }
+.topbar__user img,
+.topbar__uava {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  background: linear-gradient(135deg, #5b74fe, #7b5cf0);
+}
+.topbar__uname {
+  font-weight: 600;
+  font-size: 14px;
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Signed-in versions of the account pages (profile, inventory, wallet), built on the source tokens. */
+.me { display: grid; gap: 14px; }
+.me .page-head { margin-bottom: 4px; }
+.me-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px;
+  border-radius: var(--r-card, 20px);
+  background: var(--s1, #17191f);
+  border: 1px solid var(--s-line, rgba(255, 255, 255, 0.08));
+}
+.me-ava {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: linear-gradient(135deg, #5b74fe, #7b5cf0);
+}
+.me-ava--txt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 26px;
+}
+.me-who { display: grid; gap: 3px; min-width: 0; flex: 1; }
+.me-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 19px;
+  color: var(--text, #fff);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.me-sub { font-size: 13px; color: var(--text-2, #a7adc6); }
+.me-ok { font-size: 12px; color: #3ddc84; }
+.me-out { flex: none; }
+.me-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.me-tile {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 16px 18px;
+  border-radius: var(--r-card, 20px);
+  background: var(--s1, #17191f);
+  border: 1px solid var(--s-line, rgba(255, 255, 255, 0.08));
+}
+.me-cap { grid-column: 1; font-size: 13px; color: var(--text-2, #a7adc6); }
+.me-val { grid-column: 1; font-family: var(--font-display); font-weight: 700; font-size: 20px; color: var(--text, #fff); }
+.me-val--addr { font-family: ui-monospace, monospace; font-size: 16px; }
+.me-val--dim { font-size: 16px; color: var(--text-2, #a7adc6); }
+.me-act { grid-column: 2; grid-row: 1 / span 2; }
+.me-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.me-links a {
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: var(--s1, #17191f);
+  border: 1px solid var(--s-line, rgba(255, 255, 255, 0.08));
+  color: var(--text, #fff);
+  font-size: 14px;
+  text-decoration: none;
+}
+.me-links a:hover { background: var(--s2, #22252e); }
+.me-promo { display: flex; gap: 8px; align-items: center; }
+.me-promo__in {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: var(--s2, #22252e);
+  border: 1px solid var(--s-line, rgba(255, 255, 255, 0.08));
+  color: var(--text, #fff);
+  font: inherit;
+}
+@media (max-width: 520px) {
+  .me-card { flex-wrap: wrap; }
+  .me-out { width: 100%; }
+}
+
+/* Balance in the top bar for a signed-in user: 0 ₽ (no real balance in this copy); "+" opens the top-up sheet. */
+.topbar__actions { display: flex; align-items: center; gap: 8px; }
+.topbar__bal {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 4px 4px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.topbar__bal:hover { background: rgba(255, 255, 255, 0.12); }
+.topbar__balv { font-weight: 700; font-size: 14px; white-space: nowrap; }
+.topbar__balp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #5b74fe, #7b5cf0);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1;
+}
+@media (max-width: 520px) {
+  .topbar__uname { display: none; }
+  .topbar__user { padding: 5px; }
+}

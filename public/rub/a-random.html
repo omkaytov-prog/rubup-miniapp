@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101116"><title>Доверяй рандому · RubUP</title><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="legal.css"></head>
+<body>
+<header class="top"><nav class="tabs" aria-label="Документы"><a href="terms.html">Соглашение</a><a href="privacy.html">Политика</a><a href="contacts.html">Контакты</a><a href="docs.html" aria-current="page">Статьи</a></nav></header>
+<main class="wrap">
+<p class="kick">Честно об играх</p>
+<h1>Доверяй рандому</h1>
+<p class="lead">Когда вы делаете ставку, вы играете против случайности, а не против алгоритма, который следит за вашим балансом. И это не нужно принимать на веру: это можно проверить.</p>
+<h2>Итог известен до ставки</h2>
+<p>Перед раундом игра фиксирует сид сервера и показывает его хеш, отпечаток SHA-256. Хеш следующего сида тоже виден заранее. Итог считается по формуле HMAC-SHA256: ключ это сид сервера, сообщение это ваш сид клиента и номер ставки. Сид клиента можно задать самому, тогда сервер не знает итог заранее. Подменить сид после ставки нельзя: у другого сида будет другой хеш.</p>
+<p>В общих играх сида клиента у каждого нет. В Ракетке сиды раундов идут цепочкой: хеш раунда виден до взлета, сид открывается сразу после взрыва. В Арене исход банка зависит от сидов клиентов всех ставок банка.</p>
+<h2>Рандом не помнит ваш баланс</h2>
+<p>Формула раунда берет только сид, сид клиента и номер ставки. В ней нет баланса, суммы пополнений, прошлых выигрышей и проигрышей, времени в игре. С теми же сидами итог будет тем же, сколько бы ни было у игрока на счету.</p>
+<div class="note"><p>Прошлый проигрыш не делает следующий раунд выигрышным. Крупный выигрыш не делает следующий раунд хуже. Каждый раунд считается заново.</p></div>
+<h2>Как проверить свою игру</h2>
+<div class="steps">
+<div><b>Откройте раунд</b>Нажмите на игру в истории кошелька или в разделе <a href="/fair" data-app="#/fair">«Честная игра»</a>.</div>
+<div><b>Откройте сид</b>Если сид еще играет ваши следующие раунды, откройте его кнопкой: игра перейдет на новый сид.</div>
+<div><b>Сравните</b>Хеш сида и итог пересчитываются прямо в вашем браузере и сравниваются с тем, что было в игре.</div>
+</div>
+<h2>Где это работает</h2>
+<div class="games"><span>Апгрейд</span><span>CS-апгрейд</span><span>Кейсы</span><span>CS-кейсы</span><span>Подарок дня</span><span>Мины</span><span>Коровка</span><span>Gift Merge</span><span>Особняк</span><span>Ракетка</span><span>Плинко</span><span>Блэкджек</span><span>Кейс-батлы</span><span>Рейс</span><span>Арена</span><span>Шторм</span><span>Апгрейд-батлы</span></div>
+<p>Проверка доступна для игр, сыгранных с 19&nbsp;октября 2026 года, для Рейса и Арены с 21&nbsp;октября 2026 года.</p>
+<p>В Шторме и апгрейд-батлах проверка открывается в окне игры. В Шторме заранее виден отпечаток секретного ключа, а проверка раскрывает ключ и заново считает ваши раунды. В апгрейд-батлах хеш сида виден до ставок, сид открывается после батла, и проверка пересчитывает исход.</p>
+<section class="more"><h2>Читайте также</h2><div class="grp"><a class="row" href="a-mehaniki.html"><span><b>Без скрытых механик</b><small>Чего мы не делаем и как это проверить</small></span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a class="row" href="a-otygrysh.html"><span><b>Миф об отыгрыше</b><small>Игра не помнит прошлый раунд</small></span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></section>
+<p class="foot"><span class="age">18+</span>RubUP · <a href="terms.html">Соглашение</a> · <a href="privacy.html">Политика</a> · <a href="contacts.html">Контакты</a> · <a href="docs.html">Все документы</a></p>
+</main><script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-app]");if(a){e.preventDefault();var r=a.getAttribute("data-app");try{if(window.parent!==window&&window.parent.document.querySelector(".legal-frame")){window.parent.location.hash=r;return}}catch{}location.href="/"+r.replace(/^#\/?/,"")}});</script>
+</body></html>

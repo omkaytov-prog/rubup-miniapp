@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { clearAuth, readAuth, signInWithTelegram } from "./auth";
 
@@ -57,6 +57,7 @@ const getWebApp = (): TelegramWebAppSdk | undefined => {
 export function TelegramWebApp() {
   const pathname = usePathname();
   const router = useRouter();
+  const promoAccepted = useRef(false);
 
   useEffect(() => {
     const app = getWebApp();
@@ -81,6 +82,20 @@ export function TelegramWebApp() {
       });
     }
   }, []);
+
+  useEffect(() => {
+    const app = getWebApp();
+    if (!app) return;
+    const acceptedFromCta =
+      new URLSearchParams(window.location.search).get("rbPromoAccepted") === "1";
+    if (acceptedFromCta) {
+      promoAccepted.current = true;
+      return;
+    }
+    if (!promoAccepted.current && pathname !== "/promo") {
+      router.replace("/promo");
+    }
+  }, [pathname, router]);
 
   useEffect(() => {
     const app = getWebApp();

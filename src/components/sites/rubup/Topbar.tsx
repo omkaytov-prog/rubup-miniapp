@@ -156,8 +156,8 @@ export function Topbar() {
 
       <div className="topbar__actions">
         {user && (
-          <button type="button" className="topbar__bal" onClick={openDeposit} aria-label="Баланс 0 ₽, пополнить">
-            <span className="topbar__balv num">0&nbsp;₽</span>
+          <button type="button" className="topbar__bal" onClick={openDeposit} aria-label="Баланс скрыт, пополнить">
+            <span className="topbar__balv num topbar__balv--blurred">0&nbsp;₽</span>
             <span className="topbar__balp" aria-hidden>+</span>
           </button>
         )}

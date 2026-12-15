@@ -86,11 +86,13 @@ export function TelegramWebApp() {
     const app = getWebApp();
     if (!app || !app.isVersionAtLeast("6.1")) return;
     const back = app.BackButton;
-    const goBack = () => router.back();
-    if (pathname === "/") {
+    // The promo is intentionally a fixed information screen. Hide Telegram's in-app
+    // Back button there so it cannot be used to leave the page.
+    if (pathname === "/promo") {
       back.hide();
       return;
     }
+    const goBack = () => router.back();
     back.show();
     back.onClick(goBack);
     return () => back.offClick(goBack);

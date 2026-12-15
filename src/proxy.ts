@@ -1,17 +1,21 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { gateEnabled, readSession, SESSION_COOKIE } from "@/lib/tg-auth";
 
-/** Pages are served only to allowed Telegram users; everyone else gets the gate screen. */
+/**
+ * Keep the existing RubUP promo page as the only reachable app screen.
+ * Every app-page request (including direct links and client-side navigation)
+ * is served from /promo. API endpoints and static assets are excluded below.
+ */
 export function proxy(request: NextRequest) {
-  if (!gateEnabled() || readSession(request.cookies.get(SESSION_COOKIE)?.value)) {
+  if (request.nextUrl.pathname === "/promo") {
     return NextResponse.next();
   }
-  const response = NextResponse.rewrite(new URL("/tg-gate", request.url));
+
+  const response = NextResponse.rewrite(new URL("/promo", request.url));
   response.headers.set("Cache-Control", "no-store");
   return response;
 }
 
 export const config = {
-  // Everything except build files, static site assets, the TON Connect manifest and the gate itself.
-  matcher: ["/((?!_next/|sites/|tg-gate|api/tg-auth|tonconnect-manifest|favicon).*)"],
+  // Keep APIs, Next assets, public site assets and the Telegram gate infrastructure untouched.
+  matcher: ["/((?!_next/|sites/|api/|tonconnect-manifest|favicon|tg-gate).*)"],
 };

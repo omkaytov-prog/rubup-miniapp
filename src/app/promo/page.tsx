@@ -106,12 +106,12 @@ export default function PromoPage() {
                 </div>
               )}
               <div className="promo-callout">
-                <button type="button" className="promo-cta">
+                <div className="promo-cta" aria-hidden="true">
                   {s2.cta}
                   <svg className="promo-cta__chev" viewBox="0 0 24 24" fill="none" aria-hidden>
                     <path d="M9 6l6 6-6 6" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
-                </button>
+                </div>
               </div>
             </div>
           </div>

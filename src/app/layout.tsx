@@ -9,6 +9,7 @@ import "@/components/sites/rubup/styles/live-cases.css";
 import "@/components/sites/rubup/styles/pages.css";
 import "@/components/sites/rubup/styles/deposit.css";
 import "@/components/sites/rubup/styles/auth.css";
+import "@/components/sites/rubup/styles/promo.css";
 
 export const metadata: Metadata = {
   title: "RubUP",

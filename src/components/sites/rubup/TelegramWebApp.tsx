@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { clearAuth, readAuth, signInWithTelegram } from "./auth";
 
@@ -57,7 +57,6 @@ const getWebApp = (): TelegramWebAppSdk | undefined => {
 export function TelegramWebApp() {
   const pathname = usePathname();
   const router = useRouter();
-  const promoAccepted = useRef(false);
 
   useEffect(() => {
     const app = getWebApp();
@@ -85,27 +84,15 @@ export function TelegramWebApp() {
 
   useEffect(() => {
     const app = getWebApp();
-    if (!app) return;
-    const acceptedFromCta =
-      new URLSearchParams(window.location.search).get("rbPromoAccepted") === "1";
-    if (acceptedFromCta) {
-      promoAccepted.current = true;
-      return;
-    }
-    if (!promoAccepted.current && pathname !== "/promo") {
-      router.replace("/promo");
-    }
-  }, [pathname, router]);
-
-  useEffect(() => {
-    const app = getWebApp();
     if (!app || !app.isVersionAtLeast("6.1")) return;
     const back = app.BackButton;
-    const goBack = () => router.back();
-    if (pathname === "/") {
+    // The promo is intentionally a fixed information screen. Hide Telegram's in-app
+    // Back button there so it cannot be used to leave the page.
+    if (pathname === "/promo") {
       back.hide();
       return;
     }
+    const goBack = () => router.back();
     back.show();
     back.onClick(goBack);
     return () => back.offClick(goBack);

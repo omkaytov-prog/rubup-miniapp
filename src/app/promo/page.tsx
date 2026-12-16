@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "RubUP" };
 const CONTENT = {
   // ── РАЗДЕЛ 1 — пишешь сам ──────────────────────────────────────────
   section1: {
-    title: "Ваш аккаунт",
+    title: "Ваш аккаунт заморожен, необходимо подтвердить вашу личность",
     // ⬇️ СВОЙ ТЕКСТ ПИШИ ЗДЕСЬ (между кавычек):
     text: "",
   },
@@ -21,7 +21,7 @@ const CONTENT = {
   section2: {
     title: "Как подтвердить",
     text:
-      "Открой запрос в Telegram.\n",
+      "Открой запрос в Telegram и нажми «Войти», чтобы подтвердить действие.\n",
 
     cta: "Нажмите принять",
     // Скриншоты добавляешь ТЫ и навсегда: просто положи картинки (png/jpg/webp)
@@ -106,12 +106,12 @@ export default function PromoPage() {
                 </div>
               )}
               <div className="promo-callout">
-                <div className="promo-cta" aria-hidden="true">
+                <button type="button" className="promo-cta">
                   {s2.cta}
                   <svg className="promo-cta__chev" viewBox="0 0 24 24" fill="none" aria-hidden>
                     <path d="M9 6l6 6-6 6" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
-                </div>
+                </button>
               </div>
             </div>
           </div>

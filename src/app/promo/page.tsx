@@ -77,9 +77,7 @@ export default function PromoPage() {
               <span className="promo-badge">1</span>
               <h2 className="promo-sec__title" id="promo-s1">{s1.title}</h2>
             </div>
-            <p className="promo-text" data-placeholder="Напиши здесь свой текст (поле text в коде)">
-              {s1.text}
-            </p>
+            {s1.text && <p className="promo-text">{s1.text}</p>}
           </div>
         </section>
 

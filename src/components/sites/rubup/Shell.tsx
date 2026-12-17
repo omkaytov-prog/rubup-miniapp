@@ -4,11 +4,7 @@ import { DepositSheet } from "./DepositSheet";
 import { Footer } from "./Footer";
 import { Topbar } from "./Topbar";
 
-/**
- * RubUP app frame shared by every SPA route.
- * The home page uses the promo-only frame: keep the original header and promo UI,
- * but hide game navigation so users stay on the promo landing screen.
- */
+/** Shared frame. The landing screen keeps only its header and promo content. */
 export function Shell({ children, page, html }: { children?: ReactNode; page: string; html?: string }) {
   const promoOnly = page === "home";
   return (
@@ -23,10 +19,10 @@ export function Shell({ children, page, html }: { children?: ReactNode; page: st
             ) : (
               <div className="page" id="page" data-page={page}>{children}</div>
             )}
-            <Footer />
+            {!promoOnly && <Footer />}
           </main>
         </div>
-        <Tabbar />
+        {!promoOnly && <Tabbar />}
       </div>
       <Snow />
       <CookieBar />

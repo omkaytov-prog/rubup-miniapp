@@ -250,3 +250,9 @@
 @media (min-width: 1024px) and (max-width: 1199.98px) {
   .topbar, .page, .footer { padding-left: 24px; padding-right: 24px; }
 }
+
+/* The landing page contains only the promo screen; keep its controls unobstructed. */
+.app--promo-only .topnav,
+.app--promo-only .footer,
+.app--promo-only .tabbar { display: none !important; }
+.app--promo-only .topbar { grid-template-columns: minmax(0, 1fr) auto; }

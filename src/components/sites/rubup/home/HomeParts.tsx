@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { asset } from "../asset";
-import { games, playing, type Game } from "../data/games";
 
 const modes = (p: string) => asset(`assets/img/modes0929/${p}`);
 
@@ -32,38 +31,5 @@ export function PromoTiles() {
         </li>
       ))}
     </ul>
-  );
-}
-
-export function GameCard({ g }: { g: Game }) {
-  return (
-    <Link className="game-card" href={g.href} aria-label={`${g.title}: играть`} style={{ ["--gc" as string]: g.color }}>
-      <span className="game-card__art" aria-hidden>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="game-card__bg" src={g.bg} alt="" width={540} height={720} draggable={false} />
-        {g.hero && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img className="game-card__hero" src={g.hero} alt="" width={540} height={720} draggable={false} />
-        )}
-      </span>
-      {g.pvp && <span className="game-card__badge game-card__badge--pvp">PvP</span>}
-      <span className="game-card__online" aria-hidden>{playing(g.online)}</span>
-      <span className="game-card__body" aria-hidden>
-        <span className="game-card__title">{g.title}</span>
-      </span>
-    </Link>
-  );
-}
-
-export function GamesSection() {
-  return (
-    <section className="hm-games">
-      <div className="hm-head">
-        <h2 className="hm-head__t">Игры</h2>
-      </div>
-      <div className="game-grid" aria-label="Игры RubUP">
-        {games.map((g) => <GameCard key={g.id} g={g} />)}
-      </div>
-    </section>
   );
 }

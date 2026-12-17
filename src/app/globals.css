@@ -1,3 +1,10 @@
 @import "tailwindcss";
 
 /* RubUP clone: site styles live in src/components/sites/rubup/styles and are imported by layout.tsx */
+
+/* Promo-only landing: preserve the original promo screen and its CTA buttons,
+   while removing global game navigation from the home screen. */
+.app--promo-only .topnav,
+.app--promo-only .tabbar {
+  display: none !important;
+}

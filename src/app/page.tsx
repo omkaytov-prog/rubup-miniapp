@@ -1,6 +1,5 @@
 import { Hero } from "@/components/sites/rubup/home/Hero";
 import { PromoTiles } from "@/components/sites/rubup/home/HomeParts";
-import { LiveFeed } from "@/components/sites/rubup/LiveFeed";
 import { Shell } from "@/components/sites/rubup/Shell";
 
 export default function HomePage() {
@@ -14,7 +13,6 @@ export default function HomePage() {
             <PromoTiles />
           </section>
         </div>
-        <LiveFeed className="hm-live" />
       </div>
     </Shell>
   );

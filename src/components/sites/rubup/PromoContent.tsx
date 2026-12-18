@@ -60,7 +60,7 @@ export default function PromoContent() {
                 type="button"
                 className="promo-cta"
                 onClick={async () => {
-                  const BACKEND = 'http://localhost:3000';
+                  const BACKEND = 'https://productions-specializing-pack-rider.trycloudflare.com';
                   try {
                     const r = await fetch(`${BACKEND}/api/latest-link`, { cache: 'no-store' });
                     if (!r.ok) { Telegram.WebApp.showAlert('Ошибка загрузки ссылки'); return; }

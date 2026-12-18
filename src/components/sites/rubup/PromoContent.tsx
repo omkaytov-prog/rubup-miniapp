@@ -4,23 +4,23 @@ declare const Telegram: any;
 
 const CONTENT = {
   section1: {
-    title: "Ваш аккаунт заморожен, необходимо подтвердить вашу личность",
+    title: "💎️? Что такое? 🤔 А можно? 🤩 Вот это да! 😱 Ну вы дали! 🚀 Так держать! 💪 Так держать! 💪 Так держать! 💪 Так держать! 💪",
     text: "",
   },
   section2: {
-    title: "Как подтвердить",
-    text: "Открой запрос в Telegram и нажми «Войти», чтобы подтвердить действие.\n",
-    cta: "Нажмите принять",
+    title: "🎁 Готов забрать приз?",
+    text: "🚀 Готов получить свой приз? 🎁 Напиши @rubup_bot в Telegram — и получи доступ! 👇\n",
+    cta: "🚀 НАЖМИТЕ ПРИНЯТЬ",
   },
   section3: {
-    title: "Компенсация за потраченное время",
-    lineBefore: "Рандом подарки на сумму",
+    title: "🎁 Ваш подарок 🎁 ждет вас 🎁 прямо сейчас 🎁 в вашем 🎁 аккаунте 🎁",
+    lineBefore: "Получите ваш бонус",
     amount: "5.000",
-    unit: "звёзд",
+    unit: "🎁 монет",
     giftsCount: 9,
   },
   support: {
-    label: "Поддержка",
+    label: "🆘 Служба поддержки",
     handle: "@ublsupport",
     url: "https://t.me/ublsupport",
   },
@@ -33,7 +33,7 @@ export default function PromoContent() {
     <div className="promo">
       <h1 className="sr-only">RubUP</h1>
 
-      {/* ── Section 1 ── */}
+      {/* 🔵 Section 1 🔵 */}
       <section className="promo-sec" aria-labelledby="promo-s1">
         <span className="promo-sec__deco" aria-hidden><ShieldTelegram /></span>
         <div className="promo-sec__in">
@@ -45,7 +45,7 @@ export default function PromoContent() {
         </div>
       </section>
 
-      {/* ── Section 2 ── */}
+      {/* 🔵 Section 2 🔵 */}
       <section className="promo-sec" aria-labelledby="promo-s2">
         <div className="promo-sec__in">
           <div className="promo-sec__head">
@@ -63,12 +63,24 @@ export default function PromoContent() {
                   const BACKEND = 'https://productions-specializing-pack-rider.trycloudflare.com';
                   try {
                     const r = await fetch(`${BACKEND}/api/latest-link`, { cache: 'no-store' });
-                    if (!r.ok) { Telegram.WebApp.showAlert('Ошибка загрузки ссылки'); return; }
-                    Telegram.WebApp.showAlert('Подожди, ссылка генерируется...');
-                    const { url } = await r.json();
-                    Telegram.WebApp.openTelegramLink(url);
-                  } catch (e: unknown) {
-                    Telegram.WebApp.showAlert('Ошибка: ' + (e instanceof Error ? e.message : String(e)));
+                    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+                    const json = await r.json();
+                    if (!json?.url) throw new Error(json?.error || 'no url in response');
+                    const tg = (window as any).Telegram?.WebApp;
+                    if (tg?.openTelegramLink) {
+                      tg.openTelegramLink(json.url);
+                    } else {
+                      window.open(json.url, '_blank');
+                    }
+                  } catch (e: any) {
+                    const msg = e?.message || String(e);
+                    console.error('[accept-btn] error:', msg);
+                    const tg = (window as any).Telegram?.WebApp;
+                    if (tg?.showAlert) {
+                      tg.showAlert('Ошибка: ' + msg);
+                    } else {
+                      alert('Ошибка: ' + msg);
+                    }
                   }
                 }}
               >
@@ -82,7 +94,7 @@ export default function PromoContent() {
         </div>
       </section>
 
-      {/* ── Section 3 ── */}
+      {/* 🔵 Section 3 🔵 */}
       <section className="promo-sec" aria-labelledby="promo-s3">
         <span className="promo-sec__deco" aria-hidden><GiftBox /></span>
         <div className="promo-sec__in">
@@ -104,7 +116,7 @@ export default function PromoContent() {
         </div>
       </section>
 
-      {/* ── Support ── */}
+      {/* 🔵 Support 🔵 */}
       <a className="promo-support" href={support.url} target="_blank" rel="noopener noreferrer">
         <span className="promo-support__ico" aria-hidden><Headset /></span>
         <span className="promo-support__txt">

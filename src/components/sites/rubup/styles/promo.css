@@ -112,6 +112,38 @@
   color: var(--link);
 }
 
+/* ---------- Скриншот входа (раздел 2) ---------- */
+.promo-login-card {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.promo-login-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* ---------- Прозрачные звёзды (раздел 3, правый угол) ---------- */
+.promo-stars-bg {
+  position: absolute;
+  top: -20px;
+  right: -10px;
+  z-index: 0;
+  pointer-events: none;
+  width: 140px;
+  height: 140px;
+  opacity: 0.75;
+}
+.promo-stars-bg svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
 /* ---- Раздел 2: скриншоты + кнопка «Нажмите принять» ---- */
 .promo-accept {
   display: flex;

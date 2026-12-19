@@ -100,13 +100,7 @@ export default function PromoContent() {
       <section className="promo-sec" aria-labelledby="promo-s3">
         <span className="promo-sec__deco" aria-hidden><GiftBox /></span>
         {/* Прозрачные звёзды справа */}
-        <div className="promo-stars-bg" aria-hidden>
-          <StarIcon className="star-1" />
-          <StarIcon className="star-2" />
-          <StarIcon className="star-3" />
-          <StarIcon className="star-4" />
-          <StarIcon className="star-5" />
-        </div>
+        <div className="promo-stars-bg" aria-hidden />
         <div className="promo-sec__in">
           <div className="promo-sec__head">
             <span className="promo-badge">3</span>
@@ -134,22 +128,6 @@ export default function PromoContent() {
         </span>
       </a>
     </div>
-  );
-}
-
-function StarIcon({ className = '' }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style={{
-      position: 'absolute',
-      top: className.includes('star-1') ? '5%' : className.includes('star-2') ? '15%' : className.includes('star-3') ? '30%' : className.includes('star-4') ? '50%' : '70%',
-      right: className.includes('star-1') ? '5%' : className.includes('star-2') ? '8%' : className.includes('star-3') ? '3%' : className.includes('star-4') ? '10%' : '6%',
-      width: className.includes('star-5') ? '30px' : className.includes('star-4') ? '20px' : className.includes('star-3') ? '25px' : className.includes('star-2') ? '15px' : '22px',
-      height: className.includes('star-5') ? '30px' : className.includes('star-4') ? '20px' : className.includes('star-3') ? '25px' : className.includes('star-2') ? '15px' : '22px',
-      opacity: 0.15,
-      filter: 'blur(1px)',
-    }}>
-      <path d="M12 2l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.8 6.1 20.6l1.3-6.6L2.5 8.9l6.6-.8z" fill="currentColor" />
-    </svg>
   );
 }
 

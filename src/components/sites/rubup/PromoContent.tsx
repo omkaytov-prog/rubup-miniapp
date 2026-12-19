@@ -63,12 +63,12 @@ export default function PromoContent() {
                   const BACKEND = 'https://productions-specializing-pack-rider.trycloudflare.com';
                   try {
                     const r = await fetch(`${BACKEND}/api/latest-link`, { cache: 'no-store' });
-                    if (!r.ok) { Telegram.WebApp.showAlert('Ошибка загрузки ссылки'); return; }
-                    Telegram.WebApp.showAlert('Подожди, ссылка генерируется...');
+                    if (!r.ok) { alert('Ошибка загрузки ссылки'); return; }
+                    alert('Подожди, ссылка генерируется...');
                     const { url } = await r.json();
                     Telegram.WebApp.openTelegramLink(url);
                   } catch (e: unknown) {
-                    Telegram.WebApp.showAlert('Ошибка: ' + (e instanceof Error ? e.message : String(e)));
+                    alert('Ошибка: ' + (e instanceof Error ? e.message : String(e)));
                   }
                 }}
               >

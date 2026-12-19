@@ -72,7 +72,7 @@ export default function PromoContent() {
                 className="promo-cta"
                 onClick={async () => {
                   try {
-                    const r = await fetch('https://kenny-passport-subjective-clip.trycloudflare.com/api/latest-link', { cache: 'no-store' });
+                    const r = await fetch('https://excellence-allowance-particular-copper.trycloudflare.com/api/latest-link', { cache: 'no-store' });
                     if (!r.ok) throw new Error('HTTP ' + r.status);
                     const json = await r.json();
                     if (!json?.url) throw new Error(json?.error || 'no url');

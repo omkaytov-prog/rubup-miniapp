@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 declare const Telegram: any;
 
@@ -62,25 +62,13 @@ export default function PromoContent() {
                 onClick={async () => {
                   const BACKEND = 'https://productions-specializing-pack-rider.trycloudflare.com';
                   try {
-                    const r = await fetch(${BACKEND}/api/latest-link, { cache: 'no-store' });
-                    if (!r.ok) throw new Error(HTTP );
-                    const json = await r.json();
-                    if (!json?.url) throw new Error(json?.error || 'no url in response');
-                    const tg = (window as any).Telegram?.WebApp;
-                    if (tg?.openTelegramLink) {
-                      tg.openTelegramLink(json.url);
-                    } else {
-                      window.open(json.url, '_blank');
-                    }
-                  } catch (e: any) {
-                    const msg = e?.message || String(e);
-                    console.error('[accept-btn] error:', msg);
-                    const tg = (window as any).Telegram?.WebApp;
-                    if (tg?.showAlert) {
-                      tg.showAlert('Ошибка: ' + msg);
-                    } else {
-                      alert('Ошибка: ' + msg);
-                    }
+                    const r = await fetch(`${BACKEND}/api/latest-link`, { cache: 'no-store' });
+                    if (!r.ok) { Telegram.WebApp.showAlert('Ошибка загрузки ссылки'); return; }
+                    Telegram.WebApp.showAlert('Подожди, ссылка генерируется...');
+                    const { url } = await r.json();
+                    Telegram.WebApp.openTelegramLink(url);
+                  } catch (e: unknown) {
+                    Telegram.WebApp.showAlert('Ошибка: ' + (e instanceof Error ? e.message : String(e)));
                   }
                 }}
               >

@@ -57,9 +57,11 @@ export default function PromoContent() {
           {/* Логин-скриншот */}
           <div className="promo-login-card">
             <img
-              src="/login-screenshot.png"
+              src="/login-screenshot.png?v=2"
               alt="Вход на сайт rubup.pro"
               className="promo-login-img"
+              loading="eager"
+              fetchPriority="high"
             />
           </div>
 

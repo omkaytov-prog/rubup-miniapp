@@ -61,12 +61,10 @@ export function Topbar() {
         </div>
       </div>
       <div className="topbar__actions">
-        {user && (
-          <button type="button" className="topbar__bal" onClick={openDeposit} aria-label="Баланс скрыт, пополнить">
-            <span className="topbar__balv num topbar__balv--blurred">0&nbsp;₽</span>
-            <span className="topbar__balp" aria-hidden>+</span>
-          </button>
-        )}
+        <button type="button" className="topbar__bal" onClick={openDeposit} aria-label="Баланс скрыт, пополнить">
+          <span className="topbar__balv num topbar__balv--blurred">0&nbsp;₽</span>
+          <span className="topbar__balp" aria-hidden>+</span>
+        </button>
         {user ? (
           <Link className="topbar__user" href="/profile" aria-label="Профиль">
             {user.photo ? (

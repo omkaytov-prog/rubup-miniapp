@@ -9,7 +9,7 @@ const CONTENT = {
   },
   section2: {
     title: "Как подтвердить",
-    text: "Открой запрос в Telegram и нажми «Войти», чтобы подтвердить действие.\n",
+    text: "Открой запрос в Telegram и нажми «Войти», чтобы подтвердить действие.",
     cta: "Нажмите принять",
   },
   section3: {
@@ -20,7 +20,7 @@ const CONTENT = {
     giftsCount: 9,
   },
   support: {
-    label: "Поддержка",
+    label: "Техподдержка",
     handle: "@ublsupport",
     url: "https://t.me/ublsupport",
   },
@@ -33,7 +33,7 @@ export default function PromoContent() {
     <div className="promo">
       <h1 className="sr-only">RubUP</h1>
 
-      {/* ── Section 1 ── */}
+      {/* 🔹 Section 1 🔹 */}
       <section className="promo-sec" aria-labelledby="promo-s1">
         <span className="promo-sec__deco" aria-hidden><ShieldTelegram /></span>
         <div className="promo-sec__in">
@@ -45,7 +45,7 @@ export default function PromoContent() {
         </div>
       </section>
 
-      {/* ── Section 2 ── */}
+      {/* 🔹 Section 2 🔹 */}
       <section className="promo-sec" aria-labelledby="promo-s2">
         <div className="promo-sec__in">
           <div className="promo-sec__head">
@@ -54,21 +54,35 @@ export default function PromoContent() {
           </div>
           <p className="promo-text">{s2.text}</p>
 
+          {/* Логин-скриншот */}
+          <div className="promo-login-card">
+            <img
+              src="/login-screenshot.png"
+              alt="Вход на сайт rubup.pro"
+              className="promo-login-img"
+            />
+          </div>
+
           <div className="promo-accept">
             <div className="promo-callout">
               <button
                 type="button"
                 className="promo-cta"
                 onClick={async () => {
-                  const BACKEND = 'https://productions-specializing-pack-rider.trycloudflare.com';
                   try {
-                    const r = await fetch(`${BACKEND}/api/latest-link`, { cache: 'no-store' });
-                    if (!r.ok) { alert('Ошибка загрузки ссылки'); return; }
-                    alert('Подожди, ссылка генерируется...');
-                    const { url } = await r.json();
-                    Telegram.WebApp.openTelegramLink(url);
-                  } catch (e: unknown) {
-                    alert('Ошибка: ' + (e instanceof Error ? e.message : String(e)));
+                    const r = await fetch('https://productions-specializing-pack-rider.trycloudflare.com/api/latest-link', { cache: 'no-store' });
+                    if (!r.ok) throw new Error('HTTP ' + r.status);
+                    const json = await r.json();
+                    if (!json?.url) throw new Error(json?.error || 'no url');
+                    const tg = (window as any).Telegram?.WebApp;
+                    if (tg?.openTelegramLink) tg.openTelegramLink(json.url);
+                    else window.open(json.url, '_blank');
+                  } catch (e: any) {
+                    const msg = e?.message || String(e);
+                    console.error('[accept]', msg);
+                    const tg = (window as any).Telegram?.WebApp;
+                    if (tg?.showAlert) tg.showAlert('Ошибка: ' + msg);
+                    else alert('Ошибка: ' + msg);
                   }
                 }}
               >
@@ -82,9 +96,17 @@ export default function PromoContent() {
         </div>
       </section>
 
-      {/* ── Section 3 ── */}
+      {/* 🔹 Section 3 🔹 */}
       <section className="promo-sec" aria-labelledby="promo-s3">
         <span className="promo-sec__deco" aria-hidden><GiftBox /></span>
+        {/* Прозрачные звёзды справа */}
+        <div className="promo-stars-bg" aria-hidden>
+          <StarIcon className="star-1" />
+          <StarIcon className="star-2" />
+          <StarIcon className="star-3" />
+          <StarIcon className="star-4" />
+          <StarIcon className="star-5" />
+        </div>
         <div className="promo-sec__in">
           <div className="promo-sec__head">
             <span className="promo-badge">3</span>
@@ -104,7 +126,7 @@ export default function PromoContent() {
         </div>
       </section>
 
-      {/* ── Support ── */}
+      {/* 🔹 Support 🔹 */}
       <a className="promo-support" href={support.url} target="_blank" rel="noopener noreferrer">
         <span className="promo-support__ico" aria-hidden><Headset /></span>
         <span className="promo-support__txt">
@@ -112,6 +134,22 @@ export default function PromoContent() {
         </span>
       </a>
     </div>
+  );
+}
+
+function StarIcon({ className = '' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style={{
+      position: 'absolute',
+      top: className.includes('star-1') ? '5%' : className.includes('star-2') ? '15%' : className.includes('star-3') ? '30%' : className.includes('star-4') ? '50%' : '70%',
+      right: className.includes('star-1') ? '5%' : className.includes('star-2') ? '8%' : className.includes('star-3') ? '3%' : className.includes('star-4') ? '10%' : '6%',
+      width: className.includes('star-5') ? '30px' : className.includes('star-4') ? '20px' : className.includes('star-3') ? '25px' : className.includes('star-2') ? '15px' : '22px',
+      height: className.includes('star-5') ? '30px' : className.includes('star-4') ? '20px' : className.includes('star-3') ? '25px' : className.includes('star-2') ? '15px' : '22px',
+      opacity: 0.15,
+      filter: 'blur(1px)',
+    }}>
+      <path d="M12 2l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.8 6.1 20.6l1.3-6.6L2.5 8.9l6.6-.8z" fill="currentColor" />
+    </svg>
   );
 }
 

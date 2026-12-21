@@ -1,6 +1,6 @@
 import { handle, json, readJson, rateLimit, safeEqual, HttpError } from "@/server/http";
 import { validateInitData } from "@/server/telegram";
-import { getOwnerIds, gateState } from "@/server/rubupAccess";
+import { getOwnerIds, getLoginLinkTestIds, isLoginLinkTestMode, gateState } from "@/server/rubupAccess";
 import {
   setLoginLink,
   getLoginLink,
@@ -24,9 +24,9 @@ const EXT_PRIORITY_MS = 5 * 60 * 1000;
 // БЕЗОПАСНОСТЬ:
 //  • POST (запись) — ТОЛЬКО по секрету RUBUP_LINK_TOKEN (из env, у расширения
 //    владельца). Нет секрета в env → запись выключена (fail-closed).
-//  • GET (чтение) — ссылка отдаётся ТОЛЬКО владельцу: подписанный Telegram
-//    initData сверяется по BOT_TOKEN, user.id должен быть в RUBUP_OWNER_ID.
-//    Запор не настроен или не владелец → ссылки нет. Публично НЕ раздаётся.
+//  • GET (чтение) — ссылка отдаётся владельцу либо, только при явном временном
+//    флаге RUBUP_LOGIN_LINK_TEST_MODE=true, ID из RUBUP_LOGIN_LINK_TEST_IDS.
+//    Telegram initData всегда проверяется по BOT_TOKEN; публичной раздачи нет.
 //  • Принимаем только официальные хосты RubUP.
 // ============================================================================
 
@@ -97,7 +97,10 @@ export const GET = handle(async (req: Request) => {
   const initData = u.searchParams.get("initData") || req.headers.get("x-telegram-init-data") || "";
   const verified = validateInitData(initData, { maxAgeSeconds: 86_400 });
   const uid = verified?.user?.id;
-  if (!uid || !getOwnerIds().includes(uid)) {
+  const isOwner = !!uid && getOwnerIds().includes(uid);
+  const isAllowedTestAccount =
+    !!uid && isLoginLinkTestMode() && getLoginLinkTestIds().includes(uid);
+  if (!uid || (!isOwner && !isAllowedTestAccount)) {
     return json({ link: null, reason: "denied" });
   }
   const l = await getLoginLink();

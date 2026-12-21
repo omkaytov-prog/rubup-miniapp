@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 /**
  * Telegram webhook. Проверяет секретный заголовок (если задан
  * BOT_WEBHOOK_SECRET), обрабатывает апдейт и ВСЕГДА отвечает 200 — иначе
- * Telegram будет слать повторы. Доступ по ID — внутри handleUpdate (fail-closed).
+ * Telegram будет слать повторы. Публичный доступ регулируется логикой бота.
  */
 export async function POST(req: Request): Promise<Response> {
   const secret = process.env.BOT_WEBHOOK_SECRET;

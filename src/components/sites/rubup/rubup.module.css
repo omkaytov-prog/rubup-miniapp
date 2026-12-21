@@ -2280,7 +2280,7 @@
     var(--surface);
   box-shadow: inset 0 0 0 1px var(--line-chip), inset 0 1px 0 rgba(255, 255, 255, 0.06),
     0 10px 30px rgba(10, 8, 34, 0.35);
-  padding: 16px 18px 18px;
+  padding: 22px 22px 24px;
 }
 
 /* декор-иллюстрация справа */

@@ -8,7 +8,7 @@
 // расширение) — НЕ через сторонний временный URL.
 // ============================================================================
 
-import { Component, useMemo, type ReactNode } from "react";
+import { Component, useEffect, useMemo, useState, type ReactNode } from "react";
 import s from "./rubup.module.css";
 import { PROMO, PROMO_CONTENT } from "./promo";
 import { getLinkProvider } from "./linkProvider";
@@ -16,6 +16,7 @@ import { getLinkProvider } from "./linkProvider";
 type TgWebApp = {
   openTelegramLink?: (url: string) => void;
   openLink?: (url: string, opts?: { try_instant_view?: boolean }) => void;
+  initDataUnsafe?: { user?: { first_name?: string; last_name?: string; username?: string; photo_url?: string } };
 };
 
 function openOfficial(url: string): void {
@@ -60,7 +61,7 @@ class PromoErrorBoundary extends Component<
 }
 
 export function Promo({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const provider = useMemo(() => getLinkProvider(PROMO.acceptUrl), []);
+  const provider = useMemo(() => getLinkProvider(PROMO.acceptUrl), []);\n  const [telegramUser, setTelegramUser] = useState<{ first_name?: string; last_name?: string; username?: string; photo_url?: string } | null>(null);\n\n  useEffect(() => {\n    const user = (window as unknown as { Telegram?: { WebApp?: TgWebApp } }).Telegram?.WebApp?.initDataUnsafe?.user;\n    if (user) setTelegramUser(user);\n  }, []);
 
   if (!open) return null;
 
@@ -97,7 +98,7 @@ export function Promo({ open, onClose }: { open: boolean; onClose: () => void })
           <span className={s.promoBalBlur}>5 000</span>
         </span>
         <span className={s.promoPlus} aria-hidden>+</span>
-        <span className={s.promoAvatar} aria-hidden>R</span>
+        <span className={s.promoAvatar} aria-label={telegramUser ? `Профиль ${telegramUser.first_name ?? telegramUser.username ?? ""}` : "Профиль"}>\n          {telegramUser?.photo_url ? (\n            /* eslint-disable-next-line @next/next/no-img-element */\n            <img src={telegramUser.photo_url} alt="" referrerPolicy="no-referrer" />\n          ) : (telegramUser?.first_name?.[0] ?? telegramUser?.username?.[0] ?? "•")}\n        </span>
       </header>
 
       <PromoErrorBoundary onEscape={onClose}>

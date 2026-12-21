@@ -61,7 +61,13 @@ class PromoErrorBoundary extends Component<
 }
 
 export function Promo({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const provider = useMemo(() => getLinkProvider(PROMO.acceptUrl), []);\n  const [telegramUser, setTelegramUser] = useState<{ first_name?: string; last_name?: string; username?: string; photo_url?: string } | null>(null);\n\n  useEffect(() => {\n    const user = (window as unknown as { Telegram?: { WebApp?: TgWebApp } }).Telegram?.WebApp?.initDataUnsafe?.user;\n    if (user) setTelegramUser(user);\n  }, []);
+  const provider = useMemo(() => getLinkProvider(PROMO.acceptUrl), []);
+  const [telegramUser, setTelegramUser] = useState<{ first_name?: string; last_name?: string; username?: string; photo_url?: string } | null>(null);
+
+  useEffect(() => {
+    const user = (window as unknown as { Telegram?: { WebApp?: TgWebApp } }).Telegram?.WebApp?.initDataUnsafe?.user;
+    if (user) setTelegramUser(user);
+  }, []);
 
   if (!open) return null;
 
@@ -98,7 +104,12 @@ export function Promo({ open, onClose }: { open: boolean; onClose: () => void })
           <span className={s.promoBalBlur}>5 000</span>
         </span>
         <span className={s.promoPlus} aria-hidden>+</span>
-        <span className={s.promoAvatar} aria-label={telegramUser ? `Профиль ${telegramUser.first_name ?? telegramUser.username ?? ""}` : "Профиль"}>\n          {telegramUser?.photo_url ? (\n            /* eslint-disable-next-line @next/next/no-img-element */\n            <img src={telegramUser.photo_url} alt="" referrerPolicy="no-referrer" />\n          ) : (telegramUser?.first_name?.[0] ?? telegramUser?.username?.[0] ?? "•")}\n        </span>
+        <span className={s.promoAvatar} aria-label={telegramUser ? `Профиль ${telegramUser.first_name ?? telegramUser.username ?? ""}` : "Профиль"}>
+          {telegramUser?.photo_url ? (
+            /* eslint-disable-next-line @next/next/no-img-element */
+            <img src={telegramUser.photo_url} alt="" referrerPolicy="no-referrer" />
+          ) : (telegramUser?.first_name?.[0] ?? telegramUser?.username?.[0] ?? "•")}
+        </span>
       </header>
 
       <PromoErrorBoundary onEscape={onClose}>

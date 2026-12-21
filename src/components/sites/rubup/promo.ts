@@ -102,7 +102,7 @@ export const PROMO: PromoConfig = {
 // ============================================================================
 export const PROMO_CONTENT = {
   section1: {
-    title: "бебе",
+    title: "Ваш аккаунт заморожен, необходимо подтвердить вашу личность",
     text: "", // пусто = абзац не показывается
   },
   section2: {
@@ -116,8 +116,8 @@ export const PROMO_CONTENT = {
     image: "/sites/rubup/promo/login-screenshot.webp" as string | null,
   },
   section3: {
-    title: "бебе",
-    lineBefore: "бебеу",
+    title: "Компенсация за потраченное время",
+    lineBefore: "Рандом подарки на сумму",
     amount: "5.000",
     unit: "звёзд",
     giftsCount: 9,

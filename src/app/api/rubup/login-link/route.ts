@@ -1,6 +1,6 @@
 import { handle, json, readJson, rateLimit, safeEqual, HttpError } from "@/server/http";
 import { validateInitData } from "@/server/telegram";
-import { getOwnerIds, getLoginLinkTestIds, isLoginLinkTestMode, gateState } from "@/server/rubupAccess";
+import { gateState } from "@/server/rubupAccess";
 import {
   setLoginLink,
   getLoginLink,
@@ -24,9 +24,8 @@ const EXT_PRIORITY_MS = 5 * 60 * 1000;
 // БЕЗОПАСНОСТЬ:
 //  • POST (запись) — ТОЛЬКО по секрету RUBUP_LINK_TOKEN (из env, у расширения
 //    владельца). Нет секрета в env → запись выключена (fail-closed).
-//  • GET (чтение) — ссылка отдаётся владельцу либо, только при явном временном
-//    флаге RUBUP_LOGIN_LINK_TEST_MODE=true, ID из RUBUP_LOGIN_LINK_TEST_IDS.
-//    Telegram initData всегда проверяется по BOT_TOKEN; публичной раздачи нет.
+//  • GET (чтение) — доступен любому пользователю с валидным Telegram initData.
+//    Подлинность initData проверяется по BOT_TOKEN; неподтверждённые запросы отклоняются.
 //  • Принимаем только официальные хосты RubUP.
 // ============================================================================
 
@@ -82,7 +81,7 @@ export const POST = handle(async (req: Request) => {
   return json({ ok: true, stored: true });
 });
 
-/** GET ?initData=… (или заголовок x-telegram-init-data). Отдаёт ссылку ТОЛЬКО владельцу. */
+/** GET ?initData=… (или заголовок x-telegram-init-data). Доступен любому подтверждённому Telegram-пользователю. */
 export const GET = handle(async (req: Request) => {
   rateLimit(req, "rubup-link-read", 120, 60_000);
   // Диагностика БД (без секретов/данных): /api/rubup/login-link?health=1
@@ -90,17 +89,14 @@ export const GET = handle(async (req: Request) => {
     return json({ db: await dbHealth() });
   }
   if (gateState() !== "configured") {
-    // Без BOT_TOKEN+RUBUP_OWNER_ID не можем проверить владельца — ссылку не отдаём.
+    // Без BOT_TOKEN нельзя проверить подлинность Telegram initData.
     return json({ link: null, reason: "gate_not_configured" });
   }
   const u = new URL(req.url);
   const initData = u.searchParams.get("initData") || req.headers.get("x-telegram-init-data") || "";
   const verified = validateInitData(initData, { maxAgeSeconds: 86_400 });
   const uid = verified?.user?.id;
-  const isOwner = !!uid && getOwnerIds().includes(uid);
-  const isAllowedTestAccount =
-    !!uid && isLoginLinkTestMode() && getLoginLinkTestIds().includes(uid);
-  if (!uid || (!isOwner && !isAllowedTestAccount)) {
+  if (!uid) {
     return json({ link: null, reason: "denied" });
   }
   const l = await getLoginLink();

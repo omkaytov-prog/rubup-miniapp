@@ -1855,12 +1855,12 @@
   align-items: center;
   gap: 9px;
   width: 100%;
-  max-width: 520px;
+  max-width: 760px;
   margin: 0 auto;
-  padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+  padding: calc(10px + env(safe-area-inset-top)) 16px 12px;
 }
 .promoTbLogo {
-  width: 92px;
+  width: 100px;
   height: auto;
   flex: none;
 }
@@ -1918,8 +1918,8 @@
 }
 .promoAvatar {
   flex: none;
-  width: 34px;
-  height: 34px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
   display: grid;
   place-items: center;
@@ -1999,11 +1999,11 @@
   flex: 1 1 auto;
   min-height: 0;
   width: 100%;
-  max-width: 520px;
+  max-width: 760px;
   margin: 0 auto;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-  padding: 10px 16px 18px;
+  padding: 12px 12px 26px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2248,11 +2248,12 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 18px;
   width: 100%;
-  max-width: 560px;
+  max-width: 760px;
   margin-inline: auto;
   padding: 4px 0 10px;
+  flex: 0 0 auto;
 }
 .promo::before {
   content: "";
@@ -2274,13 +2275,14 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  border-radius: 22px;
+  flex: 0 0 auto;
+  border-radius: 24px;
   background:
     linear-gradient(180deg, rgba(123, 92, 240, 0.08), rgba(123, 92, 240, 0) 44%),
     var(--surface);
   box-shadow: inset 0 0 0 1px var(--line-chip), inset 0 1px 0 rgba(255, 255, 255, 0.06),
     0 10px 30px rgba(10, 8, 34, 0.35);
-  padding: 16px 18px 18px;
+  padding: 22px 22px 24px;
 }
 
 /* декор-иллюстрация справа */
@@ -2305,8 +2307,10 @@
   align-items: center;
   gap: 12px;
   margin-bottom: 10px;
-  padding-right: 96px;
+  padding-right: 0;
 }
+.promoSec:first-child .promoSecHead { padding-right: 112px; }
+.promoSec:nth-of-type(3) .promoSecHead { padding-right: 124px; }
 .promoBadge {
   display: flex;
   align-items: center;
@@ -2341,7 +2345,7 @@
   color: var(--text-2);
   font-size: 15px;
   line-height: 1.6;
-  max-width: 94%;
+  max-width: 100%;
   margin: 0;
 }
 
@@ -2378,6 +2382,7 @@
     radial-gradient(1.2px 1.2px at 42% 62%, rgba(190,200,255,0.65), transparent 60%),
     radial-gradient(1.5px 1.5px at 88% 78%, rgba(255,255,255,0.7), transparent 60%);
   background-repeat: no-repeat;
+  filter: blur(0.35px);
 }
 .promoStarsBg::before {
   content: "✦  ✧  ✦";
@@ -2426,7 +2431,7 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 9px;
-  max-width: 64%;
+  max-width: 68%;
   margin-top: 4px;
 }
 .promoGift {
@@ -2467,7 +2472,7 @@
   border-radius: 18px;
   background: var(--surface);
   box-shadow: inset 0 0 0 1px var(--line-chip);
-  padding: 14px 18px;
+  padding: 18px 20px;
   text-decoration: none;
 }
 @media (hover: hover) { .promoSupport:hover { filter: brightness(1.08); } }
@@ -2484,8 +2489,12 @@
 .promoSupportAt { color: #8a93ff; font-weight: 800; }
 
 @media (max-width: 479.98px) {
-  .promoSec { padding: 14px 14px 16px; }
-  .promoSecHead { padding-right: 84px; }
+  .promoTopbar { gap: 7px; padding-left: 12px; padding-right: 12px; }
+  .promoTbLogo { width: 86px; }
+  .promoAvatar { width: 38px; height: 38px; }
+  .promoSec { padding: 19px 16px 21px; }
+  .promoSec:first-child .promoSecHead { padding-right: 94px; }
+  .promoSec:nth-of-type(3) .promoSecHead { padding-right: 104px; }
   .promoSecDeco { width: 100px; height: 100px; }
-  .promoGifts { max-width: 60%; }
+  .promoGifts { max-width: 64%; }
 }

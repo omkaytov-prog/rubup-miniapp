@@ -82,6 +82,24 @@ export function Promo({ open, onClose }: { open: boolean; onClose: () => void })
     <div className={s.promoScreen} role="dialog" aria-modal="true" aria-label="RubUP">
       <span className={s.promoSnow} aria-hidden />
 
+      {/* Верхняя панель RubUP: логотип, онлайн и намеренно размытый баланс. */}
+      <header className={s.promoTopbar}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className={s.promoTbLogo} src="/sites/rubup/logo.webp" alt="RubUP" />
+        <span className={s.promoTbOnline}>
+          <span className={s.promoTbDot} aria-hidden />
+          2 187
+        </span>
+        <span className={s.promoTbSpacer} />
+        <span className={s.promoBalance} aria-label="Баланс скрыт">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className={s.promoBalStar} src="/sites/rubup/icons/star.svg" alt="" />
+          <span className={s.promoBalBlur}>5 000</span>
+        </span>
+        <span className={s.promoPlus} aria-hidden>+</span>
+        <span className={s.promoAvatar} aria-hidden>R</span>
+      </header>
+
       <PromoErrorBoundary onEscape={onClose}>
         <div className={s.promoScroll}>
           <div className={s.promo}>

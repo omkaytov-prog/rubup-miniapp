@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "RubUP Browser Trader",
+  "version": "0.1.0",
+  "description": "Панель управления RubUP поверх твоей авторизованной вкладки. Не трогает пароли, cookies и токены.",
+  "minimum_chrome_version": "114",
+  "permissions": ["storage", "alarms", "tabs", "sidePanel"],
+  "host_permissions": [
+    "https://rubup.pro/*",
+    "https://*.rubup.pro/*",
+    "https://rubup-miniapp.vercel.app/*",
+    "http://localhost/*"
+  ],
+  "background": { "service_worker": "background/sw.js" },
+  "action": { "default_title": "RubUP Trader" },
+  "side_panel": { "default_path": "panel/panel.html" },
+  "content_scripts": [
+    {
+      "matches": ["https://rubup.pro/*", "https://*.rubup.pro/*"],
+      "js": ["shared/selectors.config.js", "content/rubup.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://rubup-miniapp.vercel.app/*",
+        "http://localhost/*"
+      ],
+      "js": ["content/miniapp.js"],
+      "run_at": "document_start"
+    }
+  ]
+}

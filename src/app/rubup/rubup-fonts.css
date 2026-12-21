@@ -1,0 +1,29 @@
+/*
+ * Self-hosted RubUP fonts.
+ *
+ * Base Onest / Unbounded are served by next/font (the same Google families,
+ * self-hosted at build time), so they are not redefined here. What Google's
+ * cuts do NOT contain is RubUP's custom ruble (₽) glyph — the site ships a
+ * dedicated one-glyph font for it. These @font-face rules layer that custom ₽
+ * on top, scoped to U+20BD only, so every other character still falls through
+ * to the next family in the stack. Files vendored 1:1 from
+ * https://rubup.pro/rub/games/shared/fonts/ into /public/sites/rubup/fonts/.
+ */
+
+@font-face {
+  font-family: "RubUP Ruble";
+  src: url("/sites/rubup/fonts/onest-ruble-0927.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+20BD;
+}
+
+@font-face {
+  font-family: "RubUP Ruble Display";
+  src: url("/sites/rubup/fonts/unbounded-ruble-0927.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+20BD;
+}

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RubUP Trader</title>
+    <link rel="stylesheet" href="panel.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <span class="logo">R</span>
+        <div>
+          <div class="brand-title">RubUP Trader</div>
+          <div class="brand-sub">управление через твой браузер</div>
+        </div>
+      </div>
+      <div id="conn" class="conn conn--unknown" title="Статус авторизации">
+        <span class="dot"></span><span id="conn-text">проверка…</span>
+      </div>
+    </header>
+
+    <!-- Статус-строка операций: «успешно выполнено» и т.п. -->
+    <div id="status" class="status status--idle" hidden>
+      <span id="status-icon" class="status-icon"></span>
+      <span id="status-text" class="status-text"></span>
+      <span id="status-meta" class="status-meta"></span>
+    </div>
+
+    <nav class="tabs" id="tabs">
+      <button class="tab is-active" data-tab="account">Аккаунт</button>
+      <button class="tab" data-tab="trade">Торговля</button>
+      <button class="tab" data-tab="withdraw">Выводы</button>
+      <button class="tab" data-tab="history">История</button>
+      <button class="tab" data-tab="auto">Автоматизация</button>
+    </nav>
+
+    <main class="body">
+      <!-- АККАУНТ -->
+      <section class="pane is-active" data-pane="account">
+        <div class="card">
+          <div class="card-h">Подключение</div>
+          <div class="row"><span>Авторизация</span><b id="a-auth">—</b></div>
+          <div class="row"><span>Разделы кабинета</span><b id="a-sections">—</b></div>
+          <button class="btn" id="btn-detect">Проверить авторизацию</button>
+        </div>
+        <div class="card">
+          <div class="card-h">Ссылка входа (Promo)</div>
+          <div class="row"><span>Статус</span><b id="a-link">—</b></div>
+          <div class="row link-row"><span>URL</span><code id="a-link-url">—</code></div>
+          <div class="row"><span>Обновлено</span><b id="a-link-age">—</b></div>
+          <button class="btn btn--gold" id="btn-refresh">Обновить ссылку сейчас</button>
+        </div>
+        <div class="card">
+          <div class="card-h">Доставка в мини-апп (Telegram)</div>
+          <div class="row"><span>Отправка на сервер</span><b id="a-relay">—</b></div>
+          <label class="fld"><span>Токен расширения (создан автоматически)</span>
+            <input type="text" id="relay-token-view" readonly /></label>
+          <button class="btn btn--gold" id="btn-relay-push">Отправить ссылку на сервер сейчас</button>
+          <p class="hint">Вводить ничего не нужно. Расширение само создало токен и само шлёт
+            свежую ссылку на сервер каждые ~5 минут; мини-апп в Telegram забирает её там. Токен
+            показан только для справки — сервер принимает первый пришедший токен и дальше ждёт
+            ровно его. Vercel и ручная вставка не нужны.</p>
+        </div>
+        <div class="card">
+          <div class="card-h">Данные аккаунта (видимые)</div>
+          <div class="row"><span>Баланс</span><b id="a-balance">—</b></div>
+          <div class="row"><span>Инвентарь</span><b id="a-inv">—</b></div>
+          <div class="row"><span>История</span><b id="a-hist">—</b></div>
+          <button class="btn" id="btn-account">Обновить данные</button>
+          <p class="hint">Читается из твоей открытой вкладки RubUP (DOM), не через API —
+            только то, что реально отрисовано. Инвентарь/история заполнятся, когда заданы
+            их селекторы и на странице есть записи. Это не фейковые цифры.</p>
+        </div>
+      </section>
+
+      <!-- ТОРГОВЛЯ -->
+      <section class="pane" data-pane="trade">
+        <div class="card">
+          <div class="card-h">Инвентарь</div>
+          <div id="inv-list" class="inv-list"><p class="muted">Нажми «Обновить инвентарь».</p></div>
+          <button class="btn" id="btn-inv">Обновить инвентарь</button>
+          <button class="btn btn--gold" id="btn-sell-all">Продать всё (по очереди)</button>
+          <p class="hint">«Продать» открывает окно подтверждения самого RubUP — финальное
+            «да» жмёшь ты. Предметы «Закрыт условием» пропускаются.</p>
+        </div>
+        <div class="card card--danger">
+          <div class="card-h">EXTRA — экстренно</div>
+          <button class="btn btn--danger" id="btn-extra">⚡ Продать всё и вывести</button>
+          <p class="hint">Максимально быстро прокликивает «Продать» по всем предметам и
+            заполняет вывод USDT. Подтверждение продажи и подключение кошелька RubUP
+            показывает своими окнами — их разметку ещё не сняли, поэтому полностью
+            «нажал и ушло» включится, когда снимем эти окна на продаваемом предмете.
+            Фейкового «успеха» нет.</p>
+        </div>
+      </section>
+
+      <!-- ВЫВОДЫ -->
+      <section class="pane" data-pane="withdraw">
+        <div class="card">
+          <div class="card-h">Кошелёк для вывода (новый)</div>
+          <div class="row"><span>Адрес</span><b id="w-address">не создан</b></div>
+          <div id="w-create-box">
+            <label class="lbl">Пароль для seed (запомни его)</label>
+            <input id="w-pass" class="input" type="password" placeholder="пароль шифрования" />
+            <input id="w-pass2" class="input" type="password" placeholder="повтори пароль" />
+            <button class="btn btn--gold" id="w-create">Создать кошелёк</button>
+          </div>
+          <div id="w-seed" class="seedbox" hidden>
+            <p class="seed-warn">⚠ Запиши эти 24 слова и импортируй их в Tonkeeper —
+              так ты войдёшь в кошелёк и сможешь подключать его к выводу USDT.</p>
+            <ol id="w-words" class="seed-words"></ol>
+            <button class="btn" id="w-saved">Я записал — скрыть</button>
+          </div>
+          <button class="btn" id="w-reveal" hidden>Показать фразу (по паролю)</button>
+          <div id="w-reveal-box" hidden>
+            <input id="w-pass-r" class="input" type="password" placeholder="пароль" />
+            <button class="btn" id="w-reveal-go">Показать</button>
+          </div>
+          <p class="hint">Кошелёк создаётся у тебя в браузере. Seed хранится
+            ЗАШИФРОВАННЫМ (AES-256-GCM) под твой пароль — без пароля не открыть,
+            открытым текстом нигде не лежит и наружу не уходит.</p>
+        </div>
+        <div class="card">
+          <div class="card-h">Вывод USDT (баланс → кошелёк)</div>
+          <label class="lbl">Сумма (как в кабинете)</label>
+          <input id="wd-amount" class="input" inputmode="decimal" placeholder="0" />
+          <button class="btn btn--gold" id="wd-fill">Заполнить форму вывода USDT</button>
+          <div id="wd-preview" class="preview" hidden></div>
+          <p class="hint">Открывает крипто-вывод в твоём кабинете, выбирает USDT TON и
+            ставит сумму. «Подключить кошелёк» (TonConnect) и «Отправить заявку»
+            подтверждаешь сам. Если кабинет пишет «Вывод пока недоступен» — покажу это
+            как есть, без фейка.</p>
+        </div>
+      </section>
+
+      <!-- ИСТОРИЯ -->
+      <section class="pane" data-pane="history">
+        <div class="card muted-card">
+          <div class="card-h">История</div>
+          <p class="muted">Переводы, продажи, покупки, выводы, депозиты появятся здесь,
+            когда будет доступен источник (видимые данные вкладки или официальный API
+            RubUP). Пока источника нет — список пуст, а не выдуман.</p>
+        </div>
+      </section>
+
+      <!-- АВТОМАТИЗАЦИЯ -->
+      <section class="pane" data-pane="auto">
+        <div class="card">
+          <div class="card-h">Лимиты и охрана выводов</div>
+          <label class="lbl">Лимит на транзакцию (TON)</label>
+          <input id="lim-tx" class="input" inputmode="decimal" placeholder="напр. 5" />
+          <label class="lbl">Суточный лимит (TON)</label>
+          <input id="lim-day" class="input" inputmode="decimal" placeholder="напр. 20" />
+          <label class="lbl">Allowlist адресов (по одному в строке)</label>
+          <textarea id="lim-allow" class="input area" placeholder="0:…"></textarea>
+          <label class="switch">
+            <input type="checkbox" id="lim-enabled" />
+            <span>Разрешить выводы (kill-switch)</span>
+          </label>
+          <button class="btn btn--gold" id="lim-save">Сохранить лимиты</button>
+        </div>
+        <div class="card">
+          <div class="card-h">Мониторинг рынка</div>
+          <label class="switch">
+            <input type="checkbox" id="auto-monitor" />
+            <span>Обновлять ссылку автоматически (каждые ~5 мин)</span>
+          </label>
+          <p class="hint">Планировщик работает в фоне даже с закрытой панелью.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span id="foot-note">не трогает пароли, cookies и токены</span>
+    </footer>
+
+    <script src="../shared/guards.js"></script>
+    <script src="../vendor/ton-wallet.bundle.js"></script>
+    <script src="panel.js"></script>
+  </body>
+</html>

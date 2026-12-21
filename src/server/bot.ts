@@ -9,12 +9,11 @@
 // выдуманных цифр/предметов. Разделы оживут, когда getAccountSource() вернёт
 // источник поверх официального доступа (см. accountSource.ts).
 //
-// ДОСТУП (fail-CLOSED): пока RUBUP_OWNER_ID не задан — бот не пускает НИКОГО.
-// Когда задан — отвечает только этим Telegram ID. Остальные получают отказ.
+// ДОСТУП: бот открыт всем пользователям Telegram. Данные и кошельки
+// разделяются по Telegram ID через accountKeyOf(fromId).
 // ============================================================================
 
 import { sendMessage, editMessageText, answerCallbackQuery } from "./botApi";
-import { getOwnerIds } from "./rubupAccess";
 import {
   INVENTORY_CATEGORIES,
   WITHDRAW_STATUS_LABEL,
@@ -50,7 +49,7 @@ const MENU_TITLE =
 const WELCOME =
   "<b>👋 RubUP Trader</b>\n\n" +
   "Твой личный пульт к аккаунту RubUP прямо в Telegram.\n" +
-  "Доступ — только у тебя (по Telegram ID).\n\n" +
+  "Бот открыт для всех пользователей. Данные каждого аккаунта разделены.\n\n" +
   "Нажми кнопку ниже или набери /menu. Полный список — /help.";
 
 const HELP_TEXT =
@@ -204,11 +203,10 @@ function sectionStats(): Section {
 }
 
 function sectionSettings(fromId: number): Section {
-  const owners = getOwnerIds();
   const text =
     `<b>⚙️ Настройки</b>\n\n` +
-    `Твой ID: <code>${fromId}</code>\n` +
-    `Владельцев задано: ${owners.length}\n` +
+    `Твой Telegram ID: <code>${fromId}</code>\n` +
+    `Доступ к боту: открыт для всех\n` +
     `Мини-апп: ${miniAppUrl() ? "подключён" : "не задан (MINIAPP_URL)"}\n` +
     `Источник данных: не подключён (нет API RubUP)`;
   return { text, kb: backKb };
@@ -442,19 +440,6 @@ export async function handleUpdate(update: TgUpdate): Promise<void> {
   const chatId = msg?.chat?.id ?? cq?.message?.chat?.id;
   if (!fromId || !chatId) return;
   if (!process.env.TRADER_BOT_TOKEN) return;
-
-  // --- Owner gate (fail-CLOSED) ---
-  const owners = getOwnerIds();
-  if (owners.length === 0) {
-    await sendMessage(chatId, "Бот не настроен: не задан RUBUP_OWNER_ID. Доступ закрыт.");
-    if (cq) await answerCallbackQuery(cq.id);
-    return;
-  }
-  if (!owners.includes(fromId)) {
-    await sendMessage(chatId, "⛔ Доступ ограничен. Это приватный инструмент владельца.");
-    if (cq) await answerCallbackQuery(cq.id);
-    return;
-  }
 
   // --- Команды (слэш-команды) ---
   if (msg?.text) {

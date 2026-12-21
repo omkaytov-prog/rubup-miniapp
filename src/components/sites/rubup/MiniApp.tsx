@@ -9,7 +9,6 @@ import { MiniGames } from "./MiniGames";
 import { DepositModal } from "./DepositModal";
 import { Promo } from "./PromoOverlay";
 import { PROMO } from "./promo";
-import { AccessDenied } from "./AccessDenied";
 
 type TgUser = { first_name?: string; last_name?: string; username?: string; photo_url?: string };
 
@@ -17,7 +16,7 @@ export function MiniApp() {
   const [splash, setSplash] = useState(true);
   const [promoOpen, setPromoOpen] = useState(PROMO.showOnLaunch);
   const [deposit, setDeposit] = useState(false);
-  const [access, setAccess] = useState<"checking" | "ok" | "denied">("checking");
+  const access = "ok"; // Mini App открыт для всех посетителей.
   const [user, setUser] = useState<TgUser | null>(null);
   const [slide, setSlide] = useState(0);
   const [tab, setTab] = useState(0);
@@ -68,44 +67,6 @@ export function MiniApp() {
     return () => clearTimeout(t);
   }, []);
 
-  // Access gate — спросить сервер, владелец ли этот Telegram-пользователь.
-  // Включается только когда на сервере заданы BOT_TOKEN + RUBUP_OWNER_ID;
-  // иначе сервер отвечает "disabled" и пускает всех (до добавления ID ничего
-  // не ломается). При ошибке сети/сервера — fail-open, чтобы владельца никогда
-  // не заперло. Поставь FAIL_OPEN_ON_ERROR = false для строгой блокировки.
-  useEffect(() => {
-    const FAIL_OPEN_ON_ERROR = true;
-    let cancelled = false;
-    let tries = 0;
-    const ask = (initData: string) => {
-      fetch("/api/rubup/gate", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ initData }),
-      })
-        .then((r) => r.json())
-        .then((d: { status?: string }) => {
-          if (!cancelled) setAccess(d.status === "denied" ? "denied" : "ok");
-        })
-        .catch(() => {
-          if (!cancelled) setAccess(FAIL_OPEN_ON_ERROR ? "ok" : "denied");
-        });
-    };
-    const grab = () => {
-      const tg = (window as unknown as { Telegram?: { WebApp?: { initData?: string } } })
-        .Telegram?.WebApp;
-      if (!tg && tries++ < 20) {
-        setTimeout(grab, 100);
-        return;
-      }
-      ask(tg?.initData ?? "");
-    };
-    grab();
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
   const initial = (user?.first_name || user?.username || "").trim().charAt(0).toUpperCase();
 
   return (
@@ -119,8 +80,6 @@ export function MiniApp() {
           <div className={s.splashBar} />
         </div>
       )}
-
-      {access === "denied" && <AccessDenied />}
 
       {access === "ok" && (
         <>

@@ -2000,11 +2000,11 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: -26px;
-  height: 34px;
+  top: -10.5px;
+  height: 18px;
   pointer-events: none;
   z-index: 2;
-  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.26));
+  filter: drop-shadow(0 1.5px 2px rgba(0, 0, 0, 0.22));
 }
 .promoTabSnow svg { display: block; width: 100%; height: 100%; }
 .promoTabGlider {

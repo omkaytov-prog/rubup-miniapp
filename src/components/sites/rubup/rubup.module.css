@@ -1853,7 +1853,7 @@
   flex: none;
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 5px;
   width: 100%;
   max-width: 760px;
   margin: 0 auto;
@@ -1912,8 +1912,14 @@
   font-weight: 700;
   color: #f8f9ff;
   font-variant-numeric: tabular-nums;
-  /* баланс скрыт от посторонних глаз — заблюрен */
-  filter: blur(2px);
+  /* фикс. ширина: показываем размытое «пятно» как у многозначной суммы, не раздувая плашку */
+  display: inline-block;
+  width: 34px;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: middle;
+  /* баланс скрыт от посторонних глаз — заблюрен так, что суммы не видно */
+  filter: blur(5px);
   user-select: none;
   -webkit-user-select: none;
   pointer-events: none;
@@ -1928,7 +1934,7 @@
 .promoTopup {
   flex: none;
   height: 40px;
-  padding: 0 14px;
+  padding: 0 10px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2433,6 +2439,14 @@
   display: block;
   filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.42));
 }
+/* Раздел 3: мишка меньше и в правом верхнем углу — не лезет на сетку гифтов и текст */
+.promoSec3 .promoSecDeco {
+  top: 14px;
+  transform: none;
+  width: 78px;
+  height: 78px;
+}
+.promoSec3 .promoSecHead { padding-right: 92px; }
 
 .promoSecIn { position: relative; z-index: 1; }
 
@@ -2589,6 +2603,34 @@
   object-fit: contain;
   display: block;
   filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.4));
+}
+
+/* Лёгкая «живость» гифтов: парение + мягкое свечение (уважая reduced-motion) */
+@keyframes promoFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes promoFloatSm {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+@keyframes promoGlow {
+  0%, 100% { filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.42)); }
+  50% { filter: drop-shadow(0 4px 18px rgba(123, 180, 255, 0.55)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .promoSecGift { animation: promoFloat 3.6s ease-in-out infinite, promoGlow 4.8s ease-in-out infinite; }
+  .promoSec3 .promoSecGift { animation: promoFloatSm 3.9s ease-in-out infinite; }
+  .promoGiftImg { animation: promoFloatSm 3.2s ease-in-out infinite; will-change: transform; }
+  .promoGift:nth-child(1) .promoGiftImg { animation-delay: 0s; }
+  .promoGift:nth-child(2) .promoGiftImg { animation-delay: 0.25s; }
+  .promoGift:nth-child(3) .promoGiftImg { animation-delay: 0.5s; }
+  .promoGift:nth-child(4) .promoGiftImg { animation-delay: 0.15s; }
+  .promoGift:nth-child(5) .promoGiftImg { animation-delay: 0.4s; }
+  .promoGift:nth-child(6) .promoGiftImg { animation-delay: 0.65s; }
+  .promoGift:nth-child(7) .promoGiftImg { animation-delay: 0.3s; }
+  .promoGift:nth-child(8) .promoGiftImg { animation-delay: 0.55s; }
+  .promoGift:nth-child(9) .promoGiftImg { animation-delay: 0.8s; }
 }
 .promoBonusLine {
   display: flex;

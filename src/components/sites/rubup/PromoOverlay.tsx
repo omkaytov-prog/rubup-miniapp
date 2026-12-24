@@ -131,7 +131,7 @@ export function Promo({ open, onClose }: { open: boolean; onClose: () => void })
           <span className={s.promoBalance} aria-label="Баланс">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className={s.promoBalStar} src="/sites/rubup/icons/star.svg" alt="" />
-            <span className={s.promoBalValue}>1</span>
+            <span className={s.promoBalValue}>12 840</span>
             <svg className={s.promoBalChevron} viewBox="0 0 16 16" aria-hidden>
               <path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
@@ -215,7 +215,7 @@ export function Promo({ open, onClose }: { open: boolean; onClose: () => void })
             </section>
 
             {/* ---------- Секция 3 — подарки + сумма ---------- */}
-            <section className={s.promoSec} aria-labelledby="promo-s3">
+            <section className={`${s.promoSec} ${s.promoSec3}`} aria-labelledby="promo-s3">
               <span className={s.promoSecDeco} aria-hidden>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img className={s.promoSecGift} src="/sites/rubup/models/big-ToyBear-snowman.webp" alt="" />

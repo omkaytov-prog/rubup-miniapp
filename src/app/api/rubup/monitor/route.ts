@@ -1,6 +1,4 @@
 import { handle, json, assertAdmin, HttpError } from "@/server/http";
-import { getOwnerIds } from "@/server/rubupAccess";
-import { sendMessage } from "@/server/botApi";
 import { buildSnapshot, diffSnapshots } from "@/server/monitor";
 import { loadSnapshot, saveSnapshot } from "@/server/monitorState";
 
@@ -21,13 +19,12 @@ export const POST = handle(async (req: Request) => {
   if (!admin) throw new HttpError(500, "admin_token_unset");
   assertAdmin(req, admin);
 
-  const owners = getOwnerIds();
   const prev = loadSnapshot();
-  const next = await buildSnapshot(owners[0]);
+  const next = await buildSnapshot();
   const events = diffSnapshots(prev, next);
   saveSnapshot(next);
 
-  let notified = 0;
+  const notified = 0;
   if (events.length > 0 && owners.length > 0 && process.env.TRADER_BOT_TOKEN) {
     const text = `<b>🔔 RubUP Trader</b>\n\n${events.map((e) => e.text).join("\n")}`;
     for (const id of owners) {

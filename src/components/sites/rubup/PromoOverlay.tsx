@@ -98,17 +98,23 @@ export function Promo({ open, onClose }: { open: boolean; onClose: () => void })
           2 187
         </span>
         <span className={s.promoTbSpacer} />
-        <span className={s.promoBalance} aria-label="Баланс скрыт">
+        <span className={s.promoBalance} aria-label="Баланс: 1 звезда">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className={s.promoBalStar} src="/sites/rubup/icons/star.svg" alt="" />
-          <span className={s.promoBalBlur}>5 000</span>
+          <span className={s.promoBalValue}>1</span>
+          <svg className={s.promoBalChevron} viewBox="0 0 16 16" aria-hidden>
+            <path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
         </span>
-        <span className={s.promoPlus} aria-hidden>+</span>
+        <span className={s.promoTopup} aria-label="Пополнить">
+          Пополнить
+        </span>
         <span className={s.promoAvatar} aria-label={telegramUser ? `Профиль ${telegramUser.first_name ?? telegramUser.username ?? ""}` : "Профиль"}>
           {telegramUser?.photo_url ? (
             /* eslint-disable-next-line @next/next/no-img-element */
             <img src={telegramUser.photo_url} alt="" referrerPolicy="no-referrer" />
-          ) : (telegramUser?.first_name?.[0] ?? telegramUser?.username?.[0] ?? "•")}
+          ) : <span className={s.promoAvatarFallback} />}
+          <span className={s.promoAvatarBadge} aria-hidden />
         </span>
       </header>
 

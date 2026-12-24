@@ -10,7 +10,6 @@
 // Неактивно, пока RUBUP_API_BASE/RUBUP_OAUTH_SECRET не заданы: handleCallback
 // честно вернёт ok:false ("oauth not configured").
 // ============================================================================
-import { getOwnerIds } from "@/server/rubupAccess";
 import { handleCallback } from "@/server/rubupOAuth";
 import { rateLimit, HttpError } from "@/server/http";
 
@@ -63,7 +62,7 @@ export async function GET(req: Request): Promise<Response> {
   }
 
   try {
-    const res = await handleCallback({ state, nonce, ticket, sig, ownerIds: getOwnerIds() });
+    const res = await handleCallback({ state, nonce, ticket, sig, ownerIds: [] });
     if (res.ok) {
       return page(
         "Аккаунт RubUP привязан",

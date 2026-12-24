@@ -4,7 +4,7 @@ import { getOwnOrder, publicOrder, tick } from "@/server/orders";
 import { requireUser } from "@/server/session";
 
 /** Order status. Polling this also checks the blockchain for the payment. */
-export const GET = handle(async (req: NextRequest, ctx: RouteContext<"/api/orders/[id]">) => {
+export const GET = handle(async (req: NextRequest, ctx: { params: Promise<{ id: string }> }) => {
   rateLimit(req, "read", 120, 60_000);
   const user = await requireUser();
   const { id } = await ctx.params;

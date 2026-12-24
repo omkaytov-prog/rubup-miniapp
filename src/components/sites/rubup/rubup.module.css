@@ -1903,6 +1903,9 @@
   font-weight: 750;
   color: #f8f9ff;
   font-variant-numeric: tabular-nums;
+  filter: blur(4px);
+  user-select: none;
+  pointer-events: none;
 }
 .promoBalChevron {
   width: 15px;

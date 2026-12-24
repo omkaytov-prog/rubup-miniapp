@@ -102,13 +102,13 @@ export const PROMO: PromoConfig = {
 // ============================================================================
 export const PROMO_CONTENT = {
   section1: {
-    title: "Ваш аккаунт заморожен, необходимо подтвердить вашу личность",
-    text: "", // пусто = абзац не показывается
+    title: "A",
+    text: "A", // временный тестовый текст
   },
   section2: {
-    title: "Как подтвердить",
-    text: "Открой запрос в Telegram и нажми «Войти», чтобы подтвердить действие.",
-    cta: "Нажмите принять",
+    title: "A",
+    text: "A",
+    cta: "A",
     // Скриншот входа во 2-й секции (null = без картинки). Положи НАСТОЯЩИЙ файл
     // картинки (PNG/JPG/WEBP) в public/sites/rubup/promo/ и впиши путь, напр.
     // "/sites/rubup/promo/login-screenshot.png". Присланный ранее файл оказался
@@ -116,10 +116,10 @@ export const PROMO_CONTENT = {
     image: "/sites/rubup/promo/login-screenshot.webp" as string | null,
   },
   section3: {
-    title: "Компенсация за потраченное время",
-    lineBefore: "Рандом подарки на сумму",
-    amount: "5.000",
-    unit: "звёзд",
+    title: "A",
+    lineBefore: "A",
+    amount: "A",
+    unit: "A",
     giftsCount: 9,
   },
   support: {

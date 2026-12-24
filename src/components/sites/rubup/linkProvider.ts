@@ -98,6 +98,7 @@ function freshExtLink(): ExtLink | null {
 // ТОЛЬКО владельцу (см. route.ts). Вне Telegram (нет initData) — не ходим.
 let latestBackendLink: ExtLink | null = null;
 let backendPolling = false;
+let backendInFlight = false;
 
 function tgInitData(): string {
   if (typeof window === "undefined") return "";
@@ -108,6 +109,7 @@ function tgInitData(): string {
 async function fetchBackendLink(): Promise<ExtLink | null> {
   const initData = tgInitData();
   if (!initData) return null;
+  backendInFlight = true;
   try {
     const r = await fetch("/api/rubup/login-link", {
       headers: { "x-telegram-init-data": initData },
@@ -123,6 +125,8 @@ async function fetchBackendLink(): Promise<ExtLink | null> {
     return latestBackendLink;
   } catch {
     return null;
+  } finally {
+    backendInFlight = false;
   }
 }
 
@@ -137,11 +141,16 @@ function ensureBackendPolling(): void {
   if (backendPolling || typeof window === "undefined" || !tgInitData()) return;
   backendPolling = true;
   void fetchBackendLink();
-  // Опрос каждые 3с: измеренный RTT GET /login-link на прод ~1.5–2.2с (serverless
-  // + чтение Turso), значит худший случай «долёта» ≈ тик 3с + RTT ≈ 5с. Плюс
-  // мгновенный запрос при возврате фокуса/видимости ниже, поэтому при ОТКРЫТИИ
-  // мини-аппа ссылка подтягивается за ~2с, без ожидания тика (главный случай).
-  setInterval(() => void fetchBackendLink(), 3_000);
+  // Быстрый опрос — тик 1с, но ТОЛЬКО пока мини-апп виден, и без наложения
+  // запросов (backendInFlight). Floor задаёт сам RTT GET /login-link (на прод
+  // ~1.5–2.2с: serverless + чтение Turso), поэтому строго <1с опросом недостижимо;
+  // 1с-тик убирает лишнее ожидание тика, а мгновенный запрос при открытии/возврате
+  // фокуса (ниже) и так подтягивает ссылку сразу — это главный случай.
+  setInterval(() => {
+    if (typeof document !== "undefined" && document.visibilityState === "hidden") return;
+    if (backendInFlight) return;
+    void fetchBackendLink();
+  }, 1_000);
   // Мгновенно подтягиваем ссылку, когда мини-апп снова становится видимым
   // (пользователь открыл/вернулся) — не ждём следующего тика.
   try {

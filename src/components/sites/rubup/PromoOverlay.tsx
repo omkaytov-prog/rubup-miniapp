@@ -8,7 +8,7 @@
 // расширение) — НЕ через сторонний временный URL.
 // ============================================================================
 
-import { Component, useEffect, useMemo, useState, type ReactNode } from "react";
+import { Component, useEffect, useMemo, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import s from "./rubup.module.css";
 import { PROMO, PROMO_CONTENT } from "./promo";
 import { getLinkProvider } from "./linkProvider";
@@ -85,9 +85,25 @@ export function Promo({ open, onClose }: { open: boolean; onClose: () => void })
     }
   };
 
+  // Тап по табу нижней навигации — только тактильная рипл-анимация (как в живом
+  // RubUP): ничего не открывает и не меняет активный пункт.
+  const onTabTap = (e: ReactPointerEvent<HTMLButtonElement>) => {
+    const btn = e.currentTarget;
+    const rect = btn.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height);
+    const ripple = document.createElement("span");
+    ripple.className = s.promoTabRipple;
+    ripple.style.width = ripple.style.height = `${size}px`;
+    ripple.style.left = `${e.clientX - rect.left - size / 2}px`;
+    ripple.style.top = `${e.clientY - rect.top - size / 2}px`;
+    btn.appendChild(ripple);
+    ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
+  };
+
   return (
     <div className={s.promoScreen} role="dialog" aria-modal="true" aria-label="RubUP">
       <span className={s.promoSnow} aria-hidden />
+      <span className={s.promoSnowNear} aria-hidden />
 
       {/* Верхняя панель RubUP: логотип, онлайн, баланс-звёзды, «Пополнить» и аватар — как на живом приложении. */}
       <header className={s.promoTopbar}>
@@ -232,10 +248,11 @@ export function Promo({ open, onClose }: { open: boolean; onClose: () => void })
           </div>
 
           {/* Нижняя навигация RubUP — визуальная: «липкая» пилюля со снежным
-              гребнем и капсулой-глайдером под активным «Игры». Кнопки без действий. */}
+              гребнем и капсулой-глайдером под активным «Игры». Тап по табу — только
+              рипл-анимация, ничего не открывает. */}
           <nav className={s.promoBottomNav} aria-label="Разделы">
             <span className={s.promoTabSnow} aria-hidden>
-              <svg viewBox="0 0 355 26" preserveAspectRatio="none">
+              <svg viewBox="0 0 355 49" preserveAspectRatio="none">
                 <defs>
                   <linearGradient id="promoTabSnowGrad" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0" stopColor="#ffffff" />
@@ -246,21 +263,21 @@ export function Promo({ open, onClose }: { open: boolean; onClose: () => void })
                 </defs>
                 <path
                   fill="url(#promoTabSnowGrad)"
-                  d="M0 20 Q2 10 10 9 Q26 6 40 11 Q58 17 76 10 Q96 3 118 9 Q140 15 162 9 Q184 3 206 10 Q228 16 250 9 Q272 3 294 10 Q314 16 332 10 Q346 6 355 12 L355 26 L0 26 Z"
+                  d="M0 49 Q0 38 8 25.25 Q8 25.25 11.3 22.75 Q14.6 20.25 17.9 17.42 Q21.2 14.59 24.5 12.91 Q27.8 11.24 31.1 11.6 Q34.4 11.96 37.7 14.16 Q41 16.36 44.3 19.25 Q47.6 22.14 50.9 24.21 Q54.2 26.28 57.5 26.09 Q60.8 25.91 64.1 23.63 Q67.4 21.36 70.7 18.2 Q74 15.05 77.3 12.29 Q80.6 9.52 83.9 8.28 Q87.2 7.03 90.5 7.8 Q93.8 8.58 97.1 11.06 Q100.4 13.54 103.7 16.72 Q107 19.9 110.3 22.49 Q113.6 25.09 116.9 26.05 Q120.2 27 123.5 26.91 Q126.8 26.83 130.1 25.27 Q133.4 23.7 136.7 21.09 Q140 18.49 143.3 16.54 Q146.6 14.58 149.9 14.55 Q153.2 14.52 156.5 16.43 Q159.8 18.34 163.1 20.95 Q166.4 23.56 169.7 25.18 Q173 26.8 176.3 26.39 Q179.6 25.99 182.9 23.75 Q186.2 21.51 189.5 18.41 Q192.8 15.31 196.1 12.68 Q199.4 10.05 202.7 9.03 Q206 8 209.3 9.03 Q212.6 10.05 215.9 12.68 Q219.2 15.31 222.5 18.41 Q225.8 21.51 229.1 23.75 Q232.4 25.99 235.7 26.39 Q239 26.8 242.3 25.18 Q245.6 23.55 248.9 20.79 Q252.2 18.03 255.5 15.68 Q258.8 13.33 262.1 12.71 Q265.4 12.1 268.7 13.56 Q272 15.02 275.3 17.74 Q278.6 20.46 281.9 22.91 Q285.2 25.36 288.5 26.1 Q291.8 26.84 295.1 25.29 Q298.4 23.74 301.7 20.87 Q305 18 308.3 15.13 Q311.6 12.26 314.9 10.71 Q318.2 9.16 321.5 9.63 Q324.8 10.11 328.1 12.4 Q331.4 14.69 334.7 17.73 Q338 20.78 341.3 23.19 Q344.6 25.6 345.8 26.08 Q347 26.56 355 26.56 Q355 38 355 49 Z"
                 />
               </svg>
             </span>
             <span className={s.promoTabGlider} aria-hidden />
-            <button type="button" className={`${s.promoTab} ${s.promoTabOn} ${s.press}`} tabIndex={-1}>
+            <button type="button" className={`${s.promoTab} ${s.promoTabOn} ${s.press}`} onPointerDown={onTabTap}>
               Игры
             </button>
-            <button type="button" className={`${s.promoTab} ${s.press}`} tabIndex={-1}>
+            <button type="button" className={`${s.promoTab} ${s.press}`} onPointerDown={onTabTap}>
               Кейсы
             </button>
-            <button type="button" className={`${s.promoTab} ${s.press}`} tabIndex={-1}>
+            <button type="button" className={`${s.promoTab} ${s.press}`} onPointerDown={onTabTap}>
               Задания
             </button>
-            <button type="button" className={`${s.promoTab} ${s.press}`} tabIndex={-1}>
+            <button type="button" className={`${s.promoTab} ${s.press}`} onPointerDown={onTabTap}>
               Бонусы
             </button>
           </nav>

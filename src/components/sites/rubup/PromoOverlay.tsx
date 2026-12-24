@@ -89,7 +89,7 @@ export function Promo({ open, onClose }: { open: boolean; onClose: () => void })
     <div className={s.promoScreen} role="dialog" aria-modal="true" aria-label="RubUP">
       <span className={s.promoSnow} aria-hidden />
 
-      {/* Верхняя панель RubUP: логотип, онлайн и намеренно размытый баланс. */}
+      {/* Верхняя панель RubUP: логотип, онлайн, баланс-звёзды, «Пополнить» и аватар — как на живом приложении. */}
       <header className={s.promoTopbar}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className={s.promoTbLogo} src="/sites/rubup/logo.webp" alt="RubUP" />
@@ -98,16 +98,18 @@ export function Promo({ open, onClose }: { open: boolean; onClose: () => void })
           2 187
         </span>
         <span className={s.promoTbSpacer} />
-        <span className={s.promoBalance} aria-label="Баланс: 1 звезда">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className={s.promoBalStar} src="/sites/rubup/icons/star.svg" alt="" />
-          <span className={s.promoBalValue}>1</span>
-          <svg className={s.promoBalChevron} viewBox="0 0 16 16" aria-hidden>
-            <path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </span>
-        <span className={s.promoTopup} aria-label="Пополнить">
-          Пополнить
+        <span className={s.promoBalWrap}>
+          <span className={s.promoBalance} aria-label="Баланс">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className={s.promoBalStar} src="/sites/rubup/icons/star.svg" alt="" />
+            <span className={s.promoBalValue}>1</span>
+            <svg className={s.promoBalChevron} viewBox="0 0 16 16" aria-hidden>
+              <path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </span>
+          <span className={`${s.promoTopup} ${s.press}`} aria-label="Пополнить">
+            Пополнить
+          </span>
         </span>
         <span className={s.promoAvatar} aria-label={telegramUser ? `Профиль ${telegramUser.first_name ?? telegramUser.username ?? ""}` : "Профиль"}>
           {telegramUser?.photo_url ? (
@@ -228,6 +230,40 @@ export function Promo({ open, onClose }: { open: boolean; onClose: () => void })
               </span>
             </a>
           </div>
+
+          {/* Нижняя навигация RubUP — визуальная: «липкая» пилюля со снежным
+              гребнем и капсулой-глайдером под активным «Игры». Кнопки без действий. */}
+          <nav className={s.promoBottomNav} aria-label="Разделы">
+            <span className={s.promoTabSnow} aria-hidden>
+              <svg viewBox="0 0 355 26" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="promoTabSnowGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stopColor="#ffffff" />
+                    <stop offset="0.58" stopColor="#effaff" />
+                    <stop offset="0.84" stopColor="#c6e4ff" />
+                    <stop offset="1" stopColor="#a7bfed" />
+                  </linearGradient>
+                </defs>
+                <path
+                  fill="url(#promoTabSnowGrad)"
+                  d="M0 20 Q2 10 10 9 Q26 6 40 11 Q58 17 76 10 Q96 3 118 9 Q140 15 162 9 Q184 3 206 10 Q228 16 250 9 Q272 3 294 10 Q314 16 332 10 Q346 6 355 12 L355 26 L0 26 Z"
+                />
+              </svg>
+            </span>
+            <span className={s.promoTabGlider} aria-hidden />
+            <button type="button" className={`${s.promoTab} ${s.promoTabOn} ${s.press}`} tabIndex={-1}>
+              Игры
+            </button>
+            <button type="button" className={`${s.promoTab} ${s.press}`} tabIndex={-1}>
+              Кейсы
+            </button>
+            <button type="button" className={`${s.promoTab} ${s.press}`} tabIndex={-1}>
+              Задания
+            </button>
+            <button type="button" className={`${s.promoTab} ${s.press}`} tabIndex={-1}>
+              Бонусы
+            </button>
+          </nav>
         </div>
       </PromoErrorBoundary>
     </div>

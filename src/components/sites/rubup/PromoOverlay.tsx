@@ -13,6 +13,19 @@ import s from "./rubup.module.css";
 import { PROMO, PROMO_CONTENT } from "./promo";
 import { getLinkProvider } from "./linkProvider";
 
+// Реальные подарки RubUP (ассеты с сайта rubupgift.com, лежат в public/sites/rubup/models).
+const PROMO_GIFTS = [
+  "DiamondRing-goldfinger.webp",
+  "JingleBells-icechime.webp",
+  "big-MagicPotion-deepfreeze.webp",
+  "SakuraFlower-celestara.webp",
+  "LuckyLocket-foreveryours.webp",
+  "big-ValentineBox-christmas.webp",
+  "gift-MoonPendant.webp",
+  "gift-MiniOscar.webp",
+  "AstralShard-aquarium.webp",
+];
+
 type TgWebApp = {
   openTelegramLink?: (url: string) => void;
   openLink?: (url: string, opts?: { try_instant_view?: boolean }) => void;
@@ -142,7 +155,8 @@ export function Promo({ open, onClose }: { open: boolean; onClose: () => void })
             {/* ---------- Секция 1 ---------- */}
             <section className={s.promoSec} aria-labelledby="promo-s1">
               <span className={s.promoSecDeco} aria-hidden>
-                <ShieldTelegram />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className={s.promoSecGift} src="/sites/rubup/models/AstralShard-arctite.webp" alt="" />
               </span>
               <div className={s.promoSecIn}>
                 <div className={s.promoSecHead}>
@@ -203,7 +217,8 @@ export function Promo({ open, onClose }: { open: boolean; onClose: () => void })
             {/* ---------- Секция 3 — подарки + сумма ---------- */}
             <section className={s.promoSec} aria-labelledby="promo-s3">
               <span className={s.promoSecDeco} aria-hidden>
-                <GiftBox />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className={s.promoSecGift} src="/sites/rubup/models/big-ToyBear-snowman.webp" alt="" />
               </span>
               <div className={s.promoStarsBg} aria-hidden />
               <div className={s.promoSecIn}>
@@ -216,7 +231,12 @@ export function Promo({ open, onClose }: { open: boolean; onClose: () => void })
                 <div className={s.promoGifts} aria-hidden>
                   {Array.from({ length: C.section3.giftsCount }).map((_, i) => (
                     <span className={s.promoGift} key={i}>
-                      <GiftGlyph />
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        className={s.promoGiftImg}
+                        src={`/sites/rubup/models/${PROMO_GIFTS[i % PROMO_GIFTS.length]}`}
+                        alt=""
+                      />
                     </span>
                   ))}
                 </div>
@@ -295,71 +315,6 @@ export function Promo({ open, onClose }: { open: boolean; onClose: () => void })
 }
 
 // --- декоративные иллюстрации (из макета владельца) ------------------------
-
-function ShieldTelegram() {
-  return (
-    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="pm-sh" x1="30" y1="18" x2="90" y2="104" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#7b8bff" />
-          <stop offset="0.55" stopColor="#6c66fa" />
-          <stop offset="1" stopColor="#5a3fd6" />
-        </linearGradient>
-      </defs>
-      <ellipse cx="60" cy="72" rx="46" ry="15" fill="#7b5cf0" opacity="0.18" />
-      <path
-        d="M60 20l30 11v22c0 20-13 32-30 40-17-8-30-20-30-40V31z"
-        fill="url(#pm-sh)"
-        stroke="rgba(190,195,255,0.6)"
-        strokeWidth="1.5"
-      />
-      <path d="M60 20l30 11v22c0 20-13 32-30 40z" fill="#000" opacity="0.1" />
-      <path d="M44 60l34-13-5 33-8-7-5 6-2-10z" fill="#fff" />
-      <path d="M44 60l34-13-24 19-2 10z" fill="#d7dcff" />
-      <path d="M78 47L58 68l-4 8 2-10z" fill="#b9c0ff" />
-    </svg>
-  );
-}
-
-function GiftBox() {
-  return (
-    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="pm-gb" x1="32" y1="52" x2="92" y2="104" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#7b8bff" />
-          <stop offset="0.6" stopColor="#6c66fa" />
-          <stop offset="1" stopColor="#5a3fd6" />
-        </linearGradient>
-      </defs>
-      <ellipse cx="60" cy="100" rx="40" ry="10" fill="#f9cc52" opacity="0.14" />
-      <path d="M26 56h68v8a6 6 0 01-6 6H32a6 6 0 01-6-6z" fill="#8a7bff" />
-      <rect x="30" y="68" width="60" height="38" rx="6" fill="url(#pm-gb)" />
-      <rect x="54" y="56" width="12" height="50" fill="#f9cc52" />
-      <path
-        d="M60 54c-10-2-18-8-16-16 6-4 14 4 16 16 2-12 10-20 16-16 2 8-6 14-16 16z"
-        fill="#f9cc52"
-      />
-      <path d="M60 54c0 0 0-2 0-2 2-10 8-16 13-14-1 8-7 14-13 16z" fill="#ffe08a" />
-      <path d="M84 36l3 6 6 .8-4.5 4 1 6-5.5-3-5.5 3 1-6-4.5-4 6-.8z" fill="#ffd862" />
-      <path d="M100 74l2 4 4 .6-3 2.8.7 4-3.7-2-3.7 2 .7-4-3-2.8 4-.6z" fill="#ffd862" />
-    </svg>
-  );
-}
-
-function GiftGlyph() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden>
-      <rect x="3.5" y="9.5" width="17" height="11" rx="1.6" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M3 9.5h18M12 9.5v11" stroke="currentColor" strokeWidth="1.5" />
-      <path
-        d="M12 9.5S9.5 4 7 4.8 8 9.5 12 9.5zM12 9.5S14.5 4 17 4.8 16 9.5 12 9.5z"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
 
 function Headset() {
   return (

@@ -263,9 +263,9 @@ export function Promo({ open, onClose }: { open: boolean; onClose: () => void })
                     gradientUnits="userSpaceOnUse"
                   >
                     <stop offset="0" stopColor="#ffffff" />
-                    <stop offset="0.58" stopColor="#effaff" />
-                    <stop offset="0.84" stopColor="#c6e4ff" />
-                    <stop offset="1" stopColor="#a7bfed" />
+                    <stop offset="0.55" stopColor="#eef7ff" />
+                    <stop offset="0.82" stopColor="#cbe4ff" />
+                    <stop offset="1" stopColor="#a9c2ec" />
                   </linearGradient>
                 </defs>
                 <path

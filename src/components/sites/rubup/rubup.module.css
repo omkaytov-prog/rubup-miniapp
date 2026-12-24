@@ -1998,13 +1998,14 @@
 }
 .promoTabSnow {
   position: absolute;
-  left: 0;
+  left: -1px;
   right: 0;
-  top: -10.5px;
-  height: 18px;
+  top: -15px;
+  height: 49px;
   pointer-events: none;
   z-index: 2;
-  filter: drop-shadow(0 1.5px 2px rgba(0, 0, 0, 0.22));
+  overflow: visible;
+  filter: drop-shadow(0 1.5px 1.2px rgba(5, 10, 40, 0.35));
 }
 .promoTabSnow svg { display: block; width: 100%; height: 100%; }
 .promoTabGlider {

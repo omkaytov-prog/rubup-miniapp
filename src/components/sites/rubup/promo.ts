@@ -117,9 +117,9 @@ export const PROMO_CONTENT = {
   },
   section3: {
     title: "Бонус за ожидание",
-    lineBefore: "A",
-    amount: "A",
-    unit: "A",
+    lineBefore: "",
+    amount: "5000",
+    unit: "stars",
     giftsCount: 9,
   },
   support: {

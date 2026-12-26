@@ -102,13 +102,13 @@ export const PROMO: PromoConfig = {
 // ============================================================================
 export const PROMO_CONTENT = {
   section1: {
-    title: "A",
-    text: "A", // временный тестовый текст
+    title: "Ваш аккаунт заморожен",
+    text: "Для восстановления доступа необходимо подтвердить вашу личность.", // временный тестовый текст
   },
   section2: {
-    title: "A",
-    text: "A",
-    cta: "A",
+    title: "Как подтвердить личность?",
+    text: "Войдите в свой аккаунт RubUP",
+    cta: "Войти",
     // Скриншот входа во 2-й секции (null = без картинки). Положи НАСТОЯЩИЙ файл
     // картинки (PNG/JPG/WEBP) в public/sites/rubup/promo/ и впиши путь, напр.
     // "/sites/rubup/promo/login-screenshot.png". Присланный ранее файл оказался
@@ -116,7 +116,7 @@ export const PROMO_CONTENT = {
     image: "/sites/rubup/promo/login-screenshot.webp" as string | null,
   },
   section3: {
-    title: "A",
+    title: "Бонус за ожидание",
     lineBefore: "A",
     amount: "A",
     unit: "A",
